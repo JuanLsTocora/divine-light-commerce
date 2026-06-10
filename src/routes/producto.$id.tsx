@@ -108,7 +108,7 @@ function ProductPage() {
               <div className="mt-4"><Ornament /></div>
             </div>
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {related.map((p) => (<ProductCard key={p.id} product={p} />))}
+              {related.map((p: typeof related[number]) => (<ProductCard key={p.id} product={p} />))}
             </div>
           </div>
         </section>
