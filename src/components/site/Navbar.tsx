@@ -1,0 +1,93 @@
+import { Link } from "@tanstack/react-router";
+import { Search, ShoppingBag, Menu } from "lucide-react";
+import { useState } from "react";
+import { useCart } from "@/lib/cart";
+
+export function Navbar() {
+  const { count } = useCart();
+  const [open, setOpen] = useState(false);
+  const [q, setQ] = useState("");
+
+  const links = [
+    { to: "/", label: "Inicio" },
+    { to: "/catalogo", label: "Catálogo" },
+    { to: "/nosotros", label: "Nosotros" },
+  ] as const;
+
+  return (
+    <header className="sticky top-0 z-40 backdrop-blur-md bg-[color-mix(in_oklab,var(--ivory)_88%,transparent)] border-b border-[color-mix(in_oklab,var(--gold)_30%,transparent)]">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 h-20 flex items-center gap-6">
+        <Link to="/" className="flex items-center gap-3 group">
+          <div className="w-11 h-11 rounded-full bg-gradient-gold flex items-center justify-center shadow-warm">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" className="text-burgundy">
+              <path d="M12 2 V22 M5 9 H19" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            </svg>
+          </div>
+          <div className="leading-tight">
+            <div className="font-serif text-xl text-burgundy">Luz Divina</div>
+            <div className="text-[10px] tracking-[0.25em] uppercase text-gold">Artículos Religiosos</div>
+          </div>
+        </Link>
+
+        <nav className="hidden md:flex items-center gap-8 ml-6">
+          {links.map((l) => (
+            <Link
+              key={l.to}
+              to={l.to}
+              className="text-sm tracking-wide text-burgundy/80 hover:text-gold transition-colors"
+              activeProps={{ className: "text-gold" }}
+              activeOptions={{ exact: l.to === "/" }}
+            >
+              {l.label}
+            </Link>
+          ))}
+        </nav>
+
+        <form
+          onSubmit={(e) => e.preventDefault()}
+          className="hidden lg:flex items-center flex-1 max-w-sm ml-auto"
+        >
+          <div className="relative w-full">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-burgundy/50" />
+            <input
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+              placeholder="Buscar artículos sagrados…"
+              className="w-full h-10 pl-9 pr-3 rounded-full bg-cream border border-border focus:outline-none focus:border-gold text-sm"
+            />
+          </div>
+        </form>
+
+        <Link to="/carrito" className="relative ml-auto lg:ml-0 group">
+          <ShoppingBag className="w-6 h-6 text-burgundy group-hover:text-gold transition-colors" />
+          {count > 0 && (
+            <span className="absolute -top-2 -right-2 bg-burgundy text-ivory text-[10px] font-semibold w-5 h-5 rounded-full flex items-center justify-center">
+              {count}
+            </span>
+          )}
+        </Link>
+
+        <button className="md:hidden" onClick={() => setOpen((o) => !o)} aria-label="Menu">
+          <Menu className="w-6 h-6 text-burgundy" />
+        </button>
+      </div>
+
+      {open && (
+        <div className="md:hidden border-t border-border bg-cream">
+          <div className="px-4 py-4 flex flex-col gap-3">
+            {links.map((l) => (
+              <Link
+                key={l.to}
+                to={l.to}
+                onClick={() => setOpen(false)}
+                className="text-burgundy py-1"
+              >
+                {l.label}
+              </Link>
+            ))}
+          </div>
+        </div>
+      )}
+    </header>
+  );
+}

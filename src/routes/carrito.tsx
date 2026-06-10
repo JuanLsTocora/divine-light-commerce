@@ -1,0 +1,102 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useState } from "react";
+import { Minus, Plus, Trash2, CheckCircle2 } from "lucide-react";
+import { useCart } from "@/lib/cart";
+import { Ornament } from "@/components/site/Ornament";
+
+export const Route = createFileRoute("/carrito")({
+  head: () => ({
+    meta: [
+      { title: "Carrito · Luz Divina" },
+      { name: "description", content: "Revisa y finaliza tu pedido en Luz Divina." },
+    ],
+  }),
+  component: Cart,
+});
+
+function Cart() {
+  const { detailed, setQty, remove, subtotal, clear } = useCart();
+  const [done, setDone] = useState(false);
+  const envio = subtotal >= 50 || subtotal === 0 ? 0 : 4.9;
+  const total = subtotal + envio;
+
+  if (done) {
+    return (
+      <div className="mx-auto max-w-2xl px-6 py-32 text-center">
+        <CheckCircle2 className="w-16 h-16 text-gold mx-auto mb-6" />
+        <h1 className="font-serif text-4xl text-burgundy">¡Gracias por tu pedido!</h1>
+        <p className="mt-4 text-muted-foreground">Hemos recibido tu encargo y te enviaremos un correo con la confirmación. Que esta compra sea fuente de bendiciones.</p>
+        <Link to="/catalogo" className="mt-8 inline-block px-8 py-3 rounded-full bg-burgundy text-ivory hover:bg-gradient-gold hover:text-burgundy transition">Seguir explorando</Link>
+      </div>
+    );
+  }
+
+  if (detailed.length === 0) {
+    return (
+      <div className="mx-auto max-w-xl px-6 py-32 text-center">
+        <h1 className="font-serif text-4xl text-burgundy">Tu carrito está vacío</h1>
+        <p className="mt-4 text-muted-foreground">Aún no has añadido ningún artículo a tu cesta.</p>
+        <Link to="/catalogo" className="mt-8 inline-block px-8 py-3 rounded-full bg-burgundy text-ivory hover:bg-gradient-gold hover:text-burgundy transition">Ver catálogo</Link>
+      </div>
+    );
+  }
+
+  return (
+    <div className="mx-auto max-w-6xl px-6 py-16">
+      <div className="text-center mb-10">
+        <h1 className="font-serif text-5xl text-burgundy">Tu Pedido</h1>
+        <div className="mt-4"><Ornament /></div>
+      </div>
+
+      <div className="grid lg:grid-cols-[1fr_380px] gap-10">
+        <div className="space-y-4">
+          {detailed.map(({ product, qty }) => (
+            <div key={product.id} className="bg-card border border-border rounded-lg p-4 flex gap-4 shadow-card-warm">
+              <img src={product.image} alt={product.name} className="w-24 h-24 rounded-md object-cover" />
+              <div className="flex-1">
+                <p className="text-[10px] tracking-[0.2em] uppercase text-gold">{product.material}</p>
+                <h3 className="font-serif text-burgundy">{product.name}</h3>
+                <div className="mt-3 flex items-center gap-3">
+                  <div className="flex items-center border border-border rounded-full">
+                    <button onClick={() => setQty(product.id, qty - 1)} className="w-8 h-8 text-burgundy"><Minus className="w-3 h-3 mx-auto" /></button>
+                    <span className="w-8 text-center text-sm text-burgundy">{qty}</span>
+                    <button onClick={() => setQty(product.id, qty + 1)} className="w-8 h-8 text-burgundy"><Plus className="w-3 h-3 mx-auto" /></button>
+                  </div>
+                  <button onClick={() => remove(product.id)} aria-label="Eliminar" className="text-burgundy/60 hover:text-destructive">
+                    <Trash2 className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+              <div className="font-serif text-lg text-burgundy">€{(product.price * qty).toFixed(2)}</div>
+            </div>
+          ))}
+          <button onClick={clear} className="text-xs text-muted-foreground hover:text-destructive">Vaciar carrito</button>
+        </div>
+
+        <aside className="bg-gradient-warm border border-gold/40 rounded-lg p-8 h-fit shadow-warm">
+          <h2 className="font-serif text-2xl text-burgundy mb-6">Resumen</h2>
+          <dl className="space-y-3 text-sm">
+            <div className="flex justify-between"><dt className="text-muted-foreground">Subtotal</dt><dd className="text-burgundy">€{subtotal.toFixed(2)}</dd></div>
+            <div className="flex justify-between"><dt className="text-muted-foreground">Envío</dt><dd className="text-burgundy">{envio === 0 ? "Gratis" : `€${envio.toFixed(2)}`}</dd></div>
+          </dl>
+          <div className="my-5 border-t border-gold/30" />
+          <div className="flex justify-between items-baseline">
+            <span className="text-burgundy">Total</span>
+            <span className="font-serif text-3xl text-burgundy">€{total.toFixed(2)}</span>
+          </div>
+
+          <form onSubmit={(e) => { e.preventDefault(); clear(); setDone(true); }} className="mt-6 space-y-3">
+            <input required placeholder="Nombre completo" className="w-full h-11 px-4 rounded-md bg-cream border border-border focus:outline-none focus:border-gold text-sm" />
+            <input required type="email" placeholder="Correo electrónico" className="w-full h-11 px-4 rounded-md bg-cream border border-border focus:outline-none focus:border-gold text-sm" />
+            <input required placeholder="Dirección de envío" className="w-full h-11 px-4 rounded-md bg-cream border border-border focus:outline-none focus:border-gold text-sm" />
+            <input required placeholder="Número de tarjeta" className="w-full h-11 px-4 rounded-md bg-cream border border-border focus:outline-none focus:border-gold text-sm" />
+            <button className="w-full h-12 rounded-full bg-burgundy text-ivory hover:bg-gradient-gold hover:text-burgundy transition font-medium tracking-wide">
+              Confirmar pedido
+            </button>
+            <p className="text-[11px] text-center text-muted-foreground">Pago cifrado y protegido</p>
+          </form>
+        </aside>
+      </div>
+    </div>
+  );
+}
