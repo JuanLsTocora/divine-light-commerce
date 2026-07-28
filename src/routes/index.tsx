@@ -105,18 +105,21 @@ function Home() {
 
       {/* Trust */}
       <section className="mx-auto max-w-7xl px-6 py-20">
-        <div className="grid md:grid-cols-3 gap-8">
+        <div className="grid md:grid-cols-3 gap-x-12 gap-y-10">
           {[
-            { icon: Truck, title: "Envío gratis", text: "En pedidos superiores a 50€ a toda España." },
-            { icon: ShieldCheck, title: "Pago seguro", text: "Transacciones cifradas y métodos de confianza." },
-            { icon: BadgeCheck, title: "Productos auténticos", text: "Bendecidos y elaborados por artesanos devotos." },
+            { icon: Truck, label: "Envío", title: "Envío gratis", text: "En pedidos superiores a 50€ a toda España peninsular." },
+            { icon: ShieldCheck, label: "Confianza", title: "Pago seguro", text: "Transacciones cifradas y métodos de pago verificados." },
+            { icon: BadgeCheck, label: "Autenticidad", title: "Productos auténticos", text: "Bendecidos y elaborados por artesanos devotos." },
           ].map((t) => (
-            <div key={t.title} className="text-center p-8 rounded-lg border border-border bg-card shadow-card-warm">
-              <div className="w-14 h-14 rounded-full bg-gradient-gold mx-auto flex items-center justify-center mb-4">
-                <t.icon className="w-6 h-6 text-burgundy" />
+            <div key={t.title} className="flex items-start gap-5">
+              <div className="shrink-0 w-14 h-14 rounded-full bg-burgundy flex items-center justify-center shadow-warm">
+                <t.icon className="w-6 h-6 text-gold" />
               </div>
-              <h3 className="font-serif text-xl text-burgundy">{t.title}</h3>
-              <p className="text-sm text-muted-foreground mt-2">{t.text}</p>
+              <div>
+                <p className="text-gold tracking-[0.3em] text-[10px] uppercase mb-1">{t.label}</p>
+                <h3 className="font-serif text-xl text-burgundy leading-tight">{t.title}</h3>
+                <p className="text-sm text-muted-foreground mt-2 leading-relaxed">{t.text}</p>
+              </div>
             </div>
           ))}
         </div>
