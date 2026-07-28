@@ -107,14 +107,7 @@ function Home() {
       <section className="mx-auto max-w-7xl px-6 py-24">
         <div className="grid md:grid-cols-2 gap-12 lg:gap-20 items-start">
           <div>
-            <p className="text-gold tracking-[0.3em] text-xs uppercase mb-3">Contacto</p>
-            <h2 className="font-serif text-4xl md:text-5xl text-burgundy leading-tight">
-              Visítanos o escríbenos
-            </h2>
-            <p className="mt-5 text-muted-foreground leading-relaxed max-w-md">
-              Estaremos encantados de acompañarte en la elección de tus artículos religiosos.
-              Nuestro equipo responde con cariño y prontitud a cada mensaje.
-            </p>
+
 
             <div className="mt-10 space-y-6">
               <div className="rounded-2xl overflow-hidden border border-gold/40 shadow-warm">
