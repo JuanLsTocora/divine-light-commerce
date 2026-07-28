@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { MapPin, Phone, Mail, Quote } from "lucide-react";
+import { Phone, Mail, Quote } from "lucide-react";
 import hero from "@/assets/hero.jpg";
 import { categories, products } from "@/lib/products";
 import { ProductCard } from "@/components/site/ProductCard";
@@ -117,8 +117,17 @@ function Home() {
             </p>
 
             <div className="mt-10 space-y-6">
+              <div className="rounded-2xl overflow-hidden border border-gold/40 shadow-warm">
+                <iframe
+                  title="Ubicación de Luz Divina"
+                  src="https://www.google.com/maps?q=Calle+de+la+Fe+12,+Madrid,+Espa%C3%B1a&output=embed"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="w-full h-72 border-0"
+                />
+              </div>
+
               {[
-                { icon: MapPin, label: "Ubicación", title: "Calle de la Fe, 12", text: "28013 Madrid, España" },
                 { icon: Phone, label: "Teléfono", title: "+34 910 234 567", text: "Lunes a sábado · 10:00 – 20:00" },
                 { icon: Mail, label: "Correo", title: "hola@luzdivina.es", text: "Respondemos en menos de 24 horas." },
               ].map((t) => (
