@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Truck, ShieldCheck, BadgeCheck, Quote } from "lucide-react";
+import { MapPin, Phone, Mail, Quote } from "lucide-react";
 import hero from "@/assets/hero.jpg";
 import { categories, products } from "@/lib/products";
 import { ProductCard } from "@/components/site/ProductCard";
@@ -103,25 +103,90 @@ function Home() {
         </div>
       </section>
 
-      {/* Trust */}
-      <section className="mx-auto max-w-7xl px-6 py-20">
-        <div className="grid md:grid-cols-3 gap-x-12 gap-y-10">
-          {[
-            { icon: Truck, label: "Envío", title: "Envío gratis", text: "En pedidos superiores a 50€ a toda España peninsular." },
-            { icon: ShieldCheck, label: "Confianza", title: "Pago seguro", text: "Transacciones cifradas y métodos de pago verificados." },
-            { icon: BadgeCheck, label: "Autenticidad", title: "Productos auténticos", text: "Bendecidos y elaborados por artesanos devotos." },
-          ].map((t) => (
-            <div key={t.title} className="flex items-start gap-5">
-              <div className="shrink-0 w-14 h-14 rounded-full bg-burgundy flex items-center justify-center shadow-warm">
-                <t.icon className="w-6 h-6 text-gold" />
-              </div>
-              <div>
-                <p className="text-gold tracking-[0.3em] text-[10px] uppercase mb-1">{t.label}</p>
-                <h3 className="font-serif text-xl text-burgundy leading-tight">{t.title}</h3>
-                <p className="text-sm text-muted-foreground mt-2 leading-relaxed">{t.text}</p>
-              </div>
+      {/* Contacto */}
+      <section className="mx-auto max-w-7xl px-6 py-24">
+        <div className="grid md:grid-cols-2 gap-12 lg:gap-20 items-start">
+          <div>
+            <p className="text-gold tracking-[0.3em] text-xs uppercase mb-3">Contacto</p>
+            <h2 className="font-serif text-4xl md:text-5xl text-burgundy leading-tight">
+              Visítanos o escríbenos
+            </h2>
+            <p className="mt-5 text-muted-foreground leading-relaxed max-w-md">
+              Estaremos encantados de acompañarte en la elección de tus artículos religiosos.
+              Nuestro equipo responde con cariño y prontitud a cada mensaje.
+            </p>
+
+            <div className="mt-10 space-y-6">
+              {[
+                { icon: MapPin, label: "Ubicación", title: "Calle de la Fe, 12", text: "28013 Madrid, España" },
+                { icon: Phone, label: "Teléfono", title: "+34 910 234 567", text: "Lunes a sábado · 10:00 – 20:00" },
+                { icon: Mail, label: "Correo", title: "hola@luzdivina.es", text: "Respondemos en menos de 24 horas." },
+              ].map((t) => (
+                <div key={t.title} className="flex items-start gap-5">
+                  <div className="shrink-0 w-14 h-14 rounded-full bg-burgundy flex items-center justify-center shadow-warm">
+                    <t.icon className="w-6 h-6 text-gold" />
+                  </div>
+                  <div>
+                    <p className="text-gold tracking-[0.3em] text-[10px] uppercase mb-1">{t.label}</p>
+                    <h3 className="font-serif text-xl text-burgundy leading-tight">{t.title}</h3>
+                    <p className="text-sm text-muted-foreground mt-1 leading-relaxed">{t.text}</p>
+                  </div>
+                </div>
+              ))}
             </div>
-          ))}
+          </div>
+
+          <form
+            onSubmit={(e) => e.preventDefault()}
+            className="bg-cream border border-border rounded-2xl p-8 md:p-10 shadow-card-warm"
+          >
+            <h3 className="font-serif text-2xl text-burgundy mb-6">Envíanos un mensaje</h3>
+            <div className="space-y-5">
+              <div className="grid sm:grid-cols-2 gap-5">
+                <label className="block">
+                  <span className="text-xs tracking-[0.2em] uppercase text-burgundy/70">Nombre</span>
+                  <input
+                    type="text"
+                    required
+                    className="mt-2 w-full rounded-md bg-ivory border border-border px-4 py-3 text-burgundy focus:outline-none focus:border-gold transition"
+                    placeholder="Tu nombre"
+                  />
+                </label>
+                <label className="block">
+                  <span className="text-xs tracking-[0.2em] uppercase text-burgundy/70">Correo</span>
+                  <input
+                    type="email"
+                    required
+                    className="mt-2 w-full rounded-md bg-ivory border border-border px-4 py-3 text-burgundy focus:outline-none focus:border-gold transition"
+                    placeholder="tucorreo@ejemplo.com"
+                  />
+                </label>
+              </div>
+              <label className="block">
+                <span className="text-xs tracking-[0.2em] uppercase text-burgundy/70">Asunto</span>
+                <input
+                  type="text"
+                  className="mt-2 w-full rounded-md bg-ivory border border-border px-4 py-3 text-burgundy focus:outline-none focus:border-gold transition"
+                  placeholder="¿En qué podemos ayudarte?"
+                />
+              </label>
+              <label className="block">
+                <span className="text-xs tracking-[0.2em] uppercase text-burgundy/70">Mensaje</span>
+                <textarea
+                  rows={5}
+                  required
+                  className="mt-2 w-full rounded-md bg-ivory border border-border px-4 py-3 text-burgundy focus:outline-none focus:border-gold transition resize-none"
+                  placeholder="Escribe aquí tu mensaje…"
+                />
+              </label>
+              <button
+                type="submit"
+                className="w-full px-8 py-4 rounded-full bg-gradient-gold text-burgundy font-medium tracking-wide hover:scale-[1.02] transition-transform shadow-warm"
+              >
+                Enviar mensaje
+              </button>
+            </div>
+          </form>
         </div>
       </section>
 
