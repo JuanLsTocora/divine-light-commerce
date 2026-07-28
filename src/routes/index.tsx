@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { MapPin, Phone, Mail, Quote } from "lucide-react";
+import { Phone, Mail, Quote } from "lucide-react";
 import hero from "@/assets/hero.jpg";
 import { categories, products } from "@/lib/products";
 import { ProductCard } from "@/components/site/ProductCard";
