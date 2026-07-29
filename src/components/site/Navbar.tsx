@@ -12,7 +12,9 @@ export function Navbar() {
     { to: "/", label: "Inicio" },
     { to: "/catalogo", label: "Catálogo" },
     { to: "/nosotros", label: "Nosotros" },
+    { to: "/contacto", label: "Contacto" },
   ] as const;
+
 
   return (
     <header className="sticky top-0 z-40 backdrop-blur-md bg-[color-mix(in_oklab,var(--ivory)_88%,transparent)] border-b border-[color-mix(in_oklab,var(--gold)_30%,transparent)]">
