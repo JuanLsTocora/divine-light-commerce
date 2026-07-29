@@ -35,9 +35,12 @@ function Home() {
   }, []);
 
   const go = (n: number) => setI((p) => (p + n + slides.length) % slides.length);
+  const bestSellers = products.filter((p) => p.featured).slice(0, 4);
 
   return (
+    <>
     <section className="relative min-h-[88vh] flex items-center overflow-hidden">
+
       <div className="absolute inset-0">
         {slides.map((s, idx) => (
           <img
