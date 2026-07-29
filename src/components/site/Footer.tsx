@@ -4,7 +4,7 @@ import { Ornament } from "./Ornament";
 
 export function Footer() {
   return (
-    <footer className="mt-24 bg-gradient-burgundy text-ivory">
+    <footer className="bg-gradient-burgundy text-ivory">
       <div className="mx-auto max-w-7xl px-6 py-16 grid gap-12 md:grid-cols-4">
         <div className="md:col-span-2">
           <div className="font-serif text-3xl text-gold">Luz Divina</div>
