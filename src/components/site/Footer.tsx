@@ -30,7 +30,9 @@ export function Footer() {
           <ul className="space-y-2 text-ivory/80 text-sm">
             <li><Link to="/catalogo" className="hover:text-gold">Catálogo completo</Link></li>
             <li><Link to="/nosotros" className="hover:text-gold">Nuestra historia</Link></li>
+            <li><Link to="/contacto" className="hover:text-gold">Contacto y ubicación</Link></li>
             <li><Link to="/carrito" className="hover:text-gold">Mi pedido</Link></li>
+
           </ul>
         </div>
 
