@@ -4,6 +4,9 @@ import { useEffect, useState } from "react";
 import hero from "@/assets/hero.jpg";
 import hero2 from "@/assets/hero-2.jpg";
 import hero3 from "@/assets/hero-3.jpg";
+import { products } from "@/lib/products";
+import { ProductCard } from "@/components/site/ProductCard";
+
 
 export const Route = createFileRoute("/")({
   head: () => ({
