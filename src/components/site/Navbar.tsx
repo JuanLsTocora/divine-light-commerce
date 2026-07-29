@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Search, ShoppingBag, Menu } from "lucide-react";
+import { Search, ShoppingBag, Menu, X } from "lucide-react";
 import { useState } from "react";
 import { useCart } from "@/lib/cart";
 
@@ -13,12 +13,21 @@ export function Navbar() {
     { to: "/catalogo", label: "Catálogo" },
     { to: "/nosotros", label: "Nosotros" },
     { to: "/contacto", label: "Contacto" },
+    { to: "/carrito", label: "Mi pedido" },
   ] as const;
-
 
   return (
     <header className="sticky top-0 z-40 backdrop-blur-md bg-[color-mix(in_oklab,var(--ivory)_88%,transparent)] border-b border-[color-mix(in_oklab,var(--gold)_30%,transparent)]">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 h-20 flex items-center gap-6">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 h-20 flex items-center gap-4">
+        <button
+          onClick={() => setOpen((o) => !o)}
+          aria-label="Abrir menú"
+          aria-expanded={open}
+          className="w-11 h-11 rounded-full border border-gold/40 text-burgundy flex items-center justify-center hover:bg-gold hover:text-ivory transition"
+        >
+          {open ? <Menu className="w-5 h-5 rotate-90 transition-transform" /> : <Menu className="w-5 h-5" />}
+        </button>
+
         <Link to="/" className="flex items-center gap-3 group">
           <div className="w-11 h-11 rounded-full bg-gradient-gold flex items-center justify-center shadow-warm">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" className="text-burgundy">
@@ -30,20 +39,6 @@ export function Navbar() {
             <div className="text-[10px] tracking-[0.25em] uppercase text-gold">Artículos Religiosos</div>
           </div>
         </Link>
-
-        <nav className="hidden md:flex items-center gap-8 ml-6">
-          {links.map((l) => (
-            <Link
-              key={l.to}
-              to={l.to}
-              className="text-sm tracking-wide text-burgundy/80 hover:text-gold transition-colors"
-              activeProps={{ className: "text-gold" }}
-              activeOptions={{ exact: l.to === "/" }}
-            >
-              {l.label}
-            </Link>
-          ))}
-        </nav>
 
         <form
           onSubmit={(e) => e.preventDefault()}
@@ -60,7 +55,7 @@ export function Navbar() {
           </div>
         </form>
 
-        <Link to="/carrito" className="relative ml-auto lg:ml-0 group">
+        <Link to="/carrito" className="relative ml-auto lg:ml-4 group">
           <ShoppingBag className="w-6 h-6 text-burgundy group-hover:text-gold transition-colors" />
           {count > 0 && (
             <span className="absolute -top-2 -right-2 bg-burgundy text-ivory text-[10px] font-semibold w-5 h-5 rounded-full flex items-center justify-center">
@@ -68,27 +63,34 @@ export function Navbar() {
             </span>
           )}
         </Link>
-
-        <button className="md:hidden" onClick={() => setOpen((o) => !o)} aria-label="Menu">
-          <Menu className="w-6 h-6 text-burgundy" />
-        </button>
       </div>
 
       {open && (
-        <div className="md:hidden border-t border-border bg-cream">
-          <div className="px-4 py-4 flex flex-col gap-3">
-            {links.map((l) => (
-              <Link
-                key={l.to}
-                to={l.to}
-                onClick={() => setOpen(false)}
-                className="text-burgundy py-1"
-              >
-                {l.label}
-              </Link>
-            ))}
-          </div>
-        </div>
+        <>
+          <div className="fixed inset-0 top-20 bg-burgundy/20 backdrop-blur-[2px]" onClick={() => setOpen(false)} />
+          <nav className="absolute left-0 right-0 border-t border-gold/25 bg-cream shadow-warm">
+            <div className="mx-auto max-w-7xl px-4 sm:px-6 py-6 flex flex-col">
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-[10px] tracking-[0.3em] uppercase text-gold">Navegación</span>
+                <button onClick={() => setOpen(false)} aria-label="Cerrar menú" className="text-burgundy/60 hover:text-gold">
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+              {links.map((l) => (
+                <Link
+                  key={l.to}
+                  to={l.to}
+                  onClick={() => setOpen(false)}
+                  className="py-3 border-b border-gold/15 font-serif text-lg text-burgundy hover:text-gold transition-colors"
+                  activeProps={{ className: "text-gold" }}
+                  activeOptions={{ exact: l.to === "/" }}
+                >
+                  {l.label}
+                </Link>
+              ))}
+            </div>
+          </nav>
+        </>
       )}
     </header>
   );
