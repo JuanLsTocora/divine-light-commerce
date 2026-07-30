@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Minus, Plus, Trash2, CheckCircle2 } from "lucide-react";
 import { useCart } from "@/lib/cart";
 import { Ornament } from "@/components/site/Ornament";
+import { BackHome } from "@/components/site/BackHome";
 
 export const Route = createFileRoute("/carrito")({
   head: () => ({
@@ -97,6 +98,7 @@ function Cart() {
           </form>
         </aside>
       </div>
+    <BackHome />
     </div>
   );
 }

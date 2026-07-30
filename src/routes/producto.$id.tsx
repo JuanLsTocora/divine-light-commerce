@@ -5,6 +5,7 @@ import { getProduct, getRelated } from "@/lib/products";
 import { useCart } from "@/lib/cart";
 import { ProductCard } from "@/components/site/ProductCard";
 import { Ornament } from "@/components/site/Ornament";
+import { BackHome } from "@/components/site/BackHome";
 
 export const Route = createFileRoute("/producto/$id")({
   loader: ({ params }) => {
@@ -113,6 +114,7 @@ function ProductPage() {
           </div>
         </section>
       )}
+    <BackHome />
     </div>
   );
 }

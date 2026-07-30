@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Search, ShoppingBag, Menu, X } from "lucide-react";
+import { Search, ShoppingCart, Menu, X } from "lucide-react";
 import { useState } from "react";
 import { useCart } from "@/lib/cart";
 
@@ -56,7 +56,7 @@ export function Navbar() {
         </form>
 
         <Link to="/carrito" className="relative ml-auto lg:ml-4 group">
-          <ShoppingBag className="w-6 h-6 text-burgundy group-hover:text-gold transition-colors" />
+          <ShoppingCart className="w-6 h-6 text-burgundy group-hover:text-gold transition-colors" />
           {count > 0 && (
             <span className="absolute -top-2 -right-2 bg-burgundy text-ivory text-[10px] font-semibold w-5 h-5 rounded-full flex items-center justify-center">
               {count}
