@@ -4,6 +4,7 @@ import { z } from "zod";
 import { categories, materials, products, type Category } from "@/lib/products";
 import { ProductCard } from "@/components/site/ProductCard";
 import { Ornament } from "@/components/site/Ornament";
+import { BackHome } from "@/components/site/BackHome";
 
 const searchSchema = z.object({
   cat: z.string().optional(),
@@ -86,6 +87,7 @@ function Catalogo() {
           )}
         </section>
       </div>
+    <BackHome />
     </div>
   );
 }

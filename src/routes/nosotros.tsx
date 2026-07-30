@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Ornament } from "@/components/site/Ornament";
 import hero from "@/assets/hero.jpg";
+import { BackHome } from "@/components/site/BackHome";
 
 export const Route = createFileRoute("/nosotros")({
   head: () => ({
@@ -72,6 +73,7 @@ function About() {
           ))}
         </div>
       </section>
+    <BackHome />
     </div>
   );
 }

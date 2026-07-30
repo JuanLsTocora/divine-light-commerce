@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Phone, Mail, MapPin } from "lucide-react";
 import { Ornament } from "@/components/site/Ornament";
+import { BackHome } from "@/components/site/BackHome";
 
 export const Route = createFileRoute("/contacto")({
   head: () => ({
@@ -107,6 +108,7 @@ function Contacto() {
           </form>
         </div>
       </section>
+    <BackHome />
     </div>
   );
 }
