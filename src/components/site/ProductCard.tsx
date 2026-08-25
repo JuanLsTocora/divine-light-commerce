@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ShoppingBag } from "lucide-react";
 import { useCart } from "@/lib/cart";
-import type { Product } from "@/lib/products";
+import { formatCOP, type Product } from "@/lib/products";
 
 export function ProductCard({ product }: { product: Product }) {
   const { add } = useCart();
@@ -29,7 +29,7 @@ export function ProductCard({ product }: { product: Product }) {
           </h3>
         </Link>
         <div className="mt-4 flex items-center justify-between">
-          <span className="font-serif text-xl text-burgundy">€{product.price.toFixed(2)}</span>
+          <span className="font-serif text-xl text-burgundy">{formatCOP(product.price)}</span>
           <button
             onClick={() => add(product.id)}
             aria-label="Añadir al carrito"
