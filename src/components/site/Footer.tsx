@@ -14,7 +14,7 @@ export function Footer() {
 
   const send = (e: React.FormEvent) => {
     e.preventDefault();
-    const text = msg.trim() || "Hola, me gustaría más información sobre Luz Divina.";
+    const text = msg.trim() || "Hola, me gustaría más información sobre Artículos Religiosos Getsemaní.";
     window.open(`https://wa.me/${phone}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
     setMsg("");
   };
@@ -62,7 +62,7 @@ export function Footer() {
       <div className="bg-gradient-burgundy text-ivory">
         <div className="mx-auto max-w-7xl px-6 py-8 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <div>
-            <div className="font-serif text-2xl text-gold">Luz Divina</div>
+            <div className="font-serif text-2xl text-gold">Artículos Religiosos Getsemaní</div>
             <p className="mt-1 text-xs text-ivory/70">Fe, devoción y tradición desde 1962</p>
           </div>
 
@@ -88,7 +88,7 @@ export function Footer() {
 
         <div className="border-t border-gold/20">
           <p className="mx-auto max-w-7xl px-6 py-4 text-[11px] text-ivory/55">
-            © {new Date().getFullYear()} Luz Divina · Todos los derechos reservados
+            © {new Date().getFullYear()} Artículos Religiosos Getsemaní · Todos los derechos reservados
           </p>
         </div>
       </div>

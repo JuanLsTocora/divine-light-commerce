@@ -16,7 +16,7 @@ export const Route = createFileRoute("/producto/$id")({
   head: ({ loaderData }) => ({
     meta: loaderData
       ? [
-          { title: `${loaderData.product.name} · Luz Divina` },
+          { title: `${loaderData.product.name} · Artículos Religiosos Getsemaní` },
           { name: "description", content: loaderData.product.shortDescription },
           { property: "og:title", content: loaderData.product.name },
           { property: "og:description", content: loaderData.product.shortDescription },

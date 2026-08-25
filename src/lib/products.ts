@@ -32,7 +32,7 @@ export const products: Product[] = [
   {
     id: "virgen-inmaculada",
     name: "Virgen Inmaculada de Porcelana",
-    price: 89.9,
+    price: 405000,
     category: "imagenes",
     material: "Porcelana",
     image: virgen,
@@ -43,7 +43,7 @@ export const products: Product[] = [
   {
     id: "rosario-madera-olivo",
     name: "Rosario de Madera de Olivo",
-    price: 24.5,
+    price: 110000,
     category: "rosarios",
     material: "Madera de olivo",
     image: rosario,
@@ -54,7 +54,7 @@ export const products: Product[] = [
   {
     id: "vela-sagrada-familia",
     name: "Vela Devocional Sagrada Familia",
-    price: 18.0,
+    price: 81000,
     category: "velas",
     material: "Cera de parafina",
     image: vela,
@@ -65,7 +65,7 @@ export const products: Product[] = [
   {
     id: "biblia-cuero",
     name: "Biblia de Cuero con Bordes Dorados",
-    price: 65.0,
+    price: 295000,
     category: "biblias",
     material: "Cuero auténtico",
     image: biblia,
@@ -76,7 +76,7 @@ export const products: Product[] = [
   {
     id: "caliz-dorado",
     name: "Cáliz y Patena Dorados",
-    price: 320.0,
+    price: 1440000,
     category: "liturgicos",
     material: "Metal bañado en oro",
     image: caliz,
@@ -87,7 +87,7 @@ export const products: Product[] = [
   {
     id: "crucifijo-pared",
     name: "Crucifijo de Pared Ornamentado",
-    price: 145.0,
+    price: 655000,
     category: "imagenes",
     material: "Madera y pan de oro",
     image: crucifijo,
@@ -97,7 +97,7 @@ export const products: Product[] = [
   {
     id: "sagrado-corazon",
     name: "Sagrado Corazón de Jesús",
-    price: 75.0,
+    price: 340000,
     category: "imagenes",
     material: "Porcelana pintada",
     image: sagrado,
@@ -107,7 +107,7 @@ export const products: Product[] = [
   {
     id: "rosario-cristal",
     name: "Rosario de Cristal Tallado",
-    price: 38.0,
+    price: 170000,
     category: "rosarios",
     material: "Cristal y metal",
     image: rosario,
@@ -115,6 +115,9 @@ export const products: Product[] = [
     description: "Cuentas de cristal facetado que reflejan la luz como pequeñas oraciones suspendidas. Engastes metálicos delicados y crucifijo grabado a mano.",
   },
 ];
+
+export const formatCOP = (n: number) =>
+  new Intl.NumberFormat("es-CO", { style: "currency", currency: "COP", maximumFractionDigits: 0 }).format(n);
 
 export const materials = Array.from(new Set(products.map((p) => p.material)));
 

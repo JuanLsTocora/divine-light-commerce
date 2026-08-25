@@ -14,7 +14,7 @@ export const Route = createFileRoute("/catalogo")({
   validateSearch: searchSchema,
   head: () => ({
     meta: [
-      { title: "Catálogo · Luz Divina" },
+      { title: "Catálogo · Artículos Religiosos Getsemaní" },
       { name: "description", content: "Explora todo el catálogo de artículos religiosos: imágenes, rosarios, velas, biblias y piezas litúrgicas." },
     ],
   }),

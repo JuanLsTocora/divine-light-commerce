@@ -11,9 +11,9 @@ import { ProductCard } from "@/components/site/ProductCard";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Luz Divina · Fe, Devoción y Espiritualidad" },
+      { title: "Artículos Religiosos Getsemaní · Fe, Devoción y Espiritualidad" },
       { name: "description", content: "Artículos religiosos seleccionados con esmero para acompañar cada oración y bendecir cada hogar." },
-      { property: "og:title", content: "Luz Divina · Fe, Devoción y Espiritualidad" },
+      { property: "og:title", content: "Artículos Religiosos Getsemaní · Fe, Devoción y Espiritualidad" },
       { property: "og:description", content: "Artículos religiosos seleccionados con esmero para acompañar cada oración y bendecir cada hogar." },
     ],
   }),

@@ -6,9 +6,9 @@ import { BackHome } from "@/components/site/BackHome";
 export const Route = createFileRoute("/contacto")({
   head: () => ({
     meta: [
-      { title: "Contacto y Ubicación · Luz Divina" },
+      { title: "Contacto y Ubicación · Artículos Religiosos Getsemaní" },
       { name: "description", content: "Visítanos en Calle de la Fe 12, Madrid. Escríbenos o llámanos y te acompañamos en tu elección." },
-      { property: "og:title", content: "Contacto y Ubicación · Luz Divina" },
+      { property: "og:title", content: "Contacto y Ubicación · Artículos Religiosos Getsemaní" },
       { property: "og:description", content: "Visítanos en Calle de la Fe 12, Madrid. Escríbenos o llámanos y te acompañamos en tu elección." },
     ],
   }),
@@ -29,7 +29,7 @@ function Contacto() {
           <div className="space-y-6">
             <div className="rounded-2xl overflow-hidden border border-gold/40 shadow-warm">
               <iframe
-                title="Ubicación de Luz Divina"
+                title="Ubicación de Artículos Religiosos Getsemaní"
                 src="https://www.google.com/maps?q=Calle+de+la+Fe+12,+Madrid,+Espa%C3%B1a&output=embed"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"

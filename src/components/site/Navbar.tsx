@@ -35,7 +35,7 @@ export function Navbar() {
             </svg>
           </div>
           <div className="leading-tight">
-            <div className="font-serif text-xl text-burgundy">Luz Divina</div>
+            <div className="font-serif text-xl text-burgundy">Artículos Religiosos Getsemaní</div>
             <div className="text-[10px] tracking-[0.25em] uppercase text-gold">Artículos Religiosos</div>
           </div>
         </Link>

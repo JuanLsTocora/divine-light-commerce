@@ -8,8 +8,8 @@ import { BackHome } from "@/components/site/BackHome";
 export const Route = createFileRoute("/carrito")({
   head: () => ({
     meta: [
-      { title: "Carrito · Luz Divina" },
-      { name: "description", content: "Revisa y finaliza tu pedido en Luz Divina." },
+      { title: "Carrito · Artículos Religiosos Getsemaní" },
+      { name: "description", content: "Revisa y finaliza tu pedido en Artículos Religiosos Getsemaní." },
     ],
   }),
   component: Cart,
