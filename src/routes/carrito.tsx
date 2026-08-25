@@ -19,7 +19,7 @@ export const Route = createFileRoute("/carrito")({
 function Cart() {
   const { detailed, setQty, remove, subtotal, clear } = useCart();
   const [done, setDone] = useState(false);
-  const envio = subtotal >= 50 || subtotal === 0 ? 0 : 4.9;
+  const envio = subtotal >= 250000 || subtotal === 0 ? 0 : 15000;
   const total = subtotal + envio;
 
   if (done) {
@@ -69,7 +69,7 @@ function Cart() {
                   </button>
                 </div>
               </div>
-              <div className="font-serif text-lg text-burgundy">€{(product.price * qty).toFixed(2)}</div>
+              <div className="font-serif text-lg text-burgundy">{formatCOP(product.price * qty)}</div>
             </div>
           ))}
           <button onClick={clear} className="text-xs text-muted-foreground hover:text-destructive">Vaciar carrito</button>
@@ -78,13 +78,13 @@ function Cart() {
         <aside className="bg-gradient-warm border border-gold/40 rounded-lg p-8 h-fit shadow-warm">
           <h2 className="font-serif text-2xl text-burgundy mb-6">Resumen</h2>
           <dl className="space-y-3 text-sm">
-            <div className="flex justify-between"><dt className="text-muted-foreground">Subtotal</dt><dd className="text-burgundy">€{subtotal.toFixed(2)}</dd></div>
-            <div className="flex justify-between"><dt className="text-muted-foreground">Envío</dt><dd className="text-burgundy">{envio === 0 ? "Gratis" : `€${envio.toFixed(2)}`}</dd></div>
+            <div className="flex justify-between"><dt className="text-muted-foreground">Subtotal</dt><dd className="text-burgundy">{formatCOP(subtotal)}</dd></div>
+            <div className="flex justify-between"><dt className="text-muted-foreground">Envío</dt><dd className="text-burgundy">{envio === 0 ? "Gratis" : formatCOP(envio)}</dd></div>
           </dl>
           <div className="my-5 border-t border-gold/30" />
           <div className="flex justify-between items-baseline">
             <span className="text-burgundy">Total</span>
-            <span className="font-serif text-3xl text-burgundy">€{total.toFixed(2)}</span>
+            <span className="font-serif text-3xl text-burgundy">{formatCOP(total)}</span>
           </div>
 
           <form onSubmit={(e) => { e.preventDefault(); clear(); setDone(true); }} className="mt-6 space-y-3">
