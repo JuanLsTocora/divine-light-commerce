@@ -10,7 +10,7 @@ const values = [
 
 export function Footer() {
   const [msg, setMsg] = useState("");
-  const phone = "34900123456";
+  const phone = "573157335368";
 
   const send = (e: React.FormEvent) => {
     e.preventDefault();
@@ -79,7 +79,6 @@ export function Footer() {
         <div className="mx-auto max-w-7xl px-6 py-8 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <div>
             <div className="font-serif text-2xl text-gold">Artículos Religiosos Getsemaní</div>
-            <p className="mt-1 text-xs text-ivory/70">Fe, devoción y tradición desde 1962</p>
           </div>
 
           <nav className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-ivory/85">
@@ -91,8 +90,8 @@ export function Footer() {
           </nav>
 
           <div className="flex flex-col gap-2 text-xs text-ivory/75">
-            <span className="flex items-center gap-2"><Mail className="w-3.5 h-3.5 text-gold" /> hola@luzdivina.com</span>
-            <span className="flex items-center gap-2"><Phone className="w-3.5 h-3.5 text-gold" /> +34 900 123 456</span>
+            <span className="flex items-center gap-2"><Mail className="w-3.5 h-3.5 text-gold" /> getsemani.neiva@gmail.com</span>
+            <span className="flex items-center gap-2"><Phone className="w-3.5 h-3.5 text-gold" /> +57 315 733 5368</span>
           </div>
 
           <div className="flex gap-2">

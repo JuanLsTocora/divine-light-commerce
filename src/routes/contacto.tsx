@@ -7,9 +7,9 @@ export const Route = createFileRoute("/contacto")({
   head: () => ({
     meta: [
       { title: "Contacto y Ubicación · Artículos Religiosos Getsemaní" },
-      { name: "description", content: "Visítanos en Calle de la Fe 12, Madrid. Escríbenos o llámanos y te acompañamos en tu elección." },
+      { name: "description", content: "Visítanos en Carrera 20A #50-66, Neiva. Escríbenos o llámanos y te acompañamos en tu elección." },
       { property: "og:title", content: "Contacto y Ubicación · Artículos Religiosos Getsemaní" },
-      { property: "og:description", content: "Visítanos en Calle de la Fe 12, Madrid. Escríbenos o llámanos y te acompañamos en tu elección." },
+      { property: "og:description", content: "Visítanos en Carrera 20A #50-66, Neiva. Escríbenos o llámanos y te acompañamos en tu elección." },
     ],
   }),
   component: Contacto,
@@ -30,7 +30,7 @@ function Contacto() {
             <div className="rounded-2xl overflow-hidden border border-gold/40 shadow-warm">
               <iframe
                 title="Ubicación de Artículos Religiosos Getsemaní"
-                src="https://www.google.com/maps?q=Calle+de+la+Fe+12,+Madrid,+Espa%C3%B1a&output=embed"
+                src="https://www.google.com/maps?q=Carrera+20A+%2350-66,+Barrio+Alamos+Norte,+Neiva,+Huila,+Colombia&output=embed"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 className="w-full h-80 border-0"
@@ -38,9 +38,9 @@ function Contacto() {
             </div>
 
             {[
-              { icon: MapPin, label: "Tienda", title: "Calle de la Fe, 12 · Madrid", text: "Junto a la parroquia de San Ildefonso." },
-              { icon: Phone, label: "Teléfono", title: "+34 910 234 567", text: "Lunes a sábado · 10:00 – 20:00" },
-              { icon: Mail, label: "Correo", title: "hola@luzdivina.es", text: "Respondemos en menos de 24 horas." },
+              { icon: MapPin, label: "Tienda", title: "Carrera 20A #50-66 · Neiva (Huila)", text: "Barrio Álamos Norte." },
+              { icon: Phone, label: "WhatsApp", title: "+57 315 733 5368", text: "Lunes a sábado · 8:00 a. m. – 7:00 p. m." },
+              { icon: Mail, label: "Correo", title: "getsemani.neiva@gmail.com", text: "Respondemos en menos de 24 horas." },
             ].map((t) => (
               <div key={t.title} className="flex items-start gap-5">
                 <div className="shrink-0 w-14 h-14 rounded-full bg-burgundy flex items-center justify-center shadow-warm">
