@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { Minus, Plus, Trash2, CheckCircle2 } from "lucide-react";
 import { useCart } from "@/lib/cart";
+import { formatCOP } from "@/lib/products";
 import { Ornament } from "@/components/site/Ornament";
 import { BackHome } from "@/components/site/BackHome";
 
