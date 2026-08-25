@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Facebook, Instagram, Youtube, Mail, Phone, Sparkles, Leaf, Church, MessageCircle } from "lucide-react";
+import { Facebook, Instagram, Youtube, Mail, Phone, MapPin, Sparkles, Leaf, Church, MessageCircle } from "lucide-react";
 import { useState } from "react";
 
 const values = [
