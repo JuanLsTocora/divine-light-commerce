@@ -6,9 +6,9 @@ import { BackHome } from "@/components/site/BackHome";
 export const Route = createFileRoute("/nosotros")({
   head: () => ({
     meta: [
-      { title: "Nuestra historia · Luz Divina" },
+      { title: "Nuestra historia · Artículos Religiosos Getsemaní" },
       { name: "description", content: "Más de sesenta años acompañando la fe de miles de familias con artículos religiosos cuidadosamente elaborados." },
-      { property: "og:title", content: "Nuestra historia · Luz Divina" },
+      { property: "og:title", content: "Nuestra historia · Artículos Religiosos Getsemaní" },
       { property: "og:description", content: "Una historia de fe, tradición y devoción al servicio de la oración cotidiana." },
       { property: "og:image", content: hero },
     ],
@@ -38,7 +38,7 @@ function About() {
 
         <div className="mt-14 space-y-6 text-foreground/85 leading-relaxed text-lg">
           <p>
-            Luz Divina nació en un pequeño taller familiar a las afueras de Toledo, cuando Don Esteban
+            Artículos Religiosos Getsemaní nació en un pequeño taller familiar a las afueras de Toledo, cuando Don Esteban
             Valverde decidió dedicar su oficio de tallista a las imágenes religiosas que su comunidad
             necesitaba. Lo que comenzó como un servicio a la parroquia se convirtió, con los años, en
             una casa reconocida por la finura de sus piezas y por el cuidado puesto en cada detalle.

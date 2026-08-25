@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Facebook, Instagram, Youtube, Mail, Phone, Sparkles, Leaf, Church, MessageCircle } from "lucide-react";
+import { Facebook, Instagram, Youtube, Mail, Phone, MapPin, Sparkles, Leaf, Church, MessageCircle } from "lucide-react";
 import { useState } from "react";
 
 const values = [
@@ -10,11 +10,11 @@ const values = [
 
 export function Footer() {
   const [msg, setMsg] = useState("");
-  const phone = "34900123456";
+  const phone = "573157335368";
 
   const send = (e: React.FormEvent) => {
     e.preventDefault();
-    const text = msg.trim() || "Hola, me gustaría más información sobre Luz Divina.";
+    const text = msg.trim() || "Hola, me gustaría más información sobre Artículos Religiosos Getsemaní.";
     window.open(`https://wa.me/${phone}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
     setMsg("");
   };
@@ -36,34 +36,49 @@ export function Footer() {
       </section>
 
       <section className="bg-cream py-16">
-        <div className="mx-auto max-w-2xl px-6 text-center">
-          <h2 className="font-serif text-2xl text-burgundy">Escríbenos por WhatsApp</h2>
-          <p className="mt-3 text-sm text-burgundy/70 leading-relaxed">
-            Cuéntanos qué buscas y te atenderemos directamente en el chat de la tienda.
-          </p>
-          <form onSubmit={send} className="mt-8 flex flex-col sm:flex-row gap-3">
-            <input
-              value={msg}
-              onChange={(e) => setMsg(e.target.value)}
-              placeholder="Escribe tu mensaje…"
-              aria-label="Mensaje para WhatsApp"
-              className="flex-1 rounded-md bg-ivory border border-gold/30 px-4 py-3 text-sm text-burgundy placeholder:text-burgundy/40 outline-none focus:border-gold"
+        <div className="mx-auto max-w-6xl px-6 grid gap-10 md:grid-cols-2 items-center">
+          <div className="rounded-2xl overflow-hidden border border-gold/40 shadow-warm">
+            <iframe
+              title="Ubicación de Artículos Religiosos Getsemaní"
+              src="https://www.google.com/maps?q=Carrera+20A+%2350-66,+Barrio+Alamos+Norte,+Neiva,+Huila,+Colombia&output=embed"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="w-full h-72 border-0"
             />
-            <button
-              type="submit"
-              className="inline-flex items-center justify-center gap-2 rounded-md bg-burgundy px-6 py-3 text-sm text-ivory hover:bg-gradient-gold hover:text-burgundy transition"
-            >
-              <MessageCircle className="w-4 h-4" /> Enviar
-            </button>
-          </form>
+          </div>
+
+          <div>
+            <h2 className="font-serif text-2xl text-burgundy">Escríbenos por WhatsApp</h2>
+            <p className="mt-3 text-sm text-burgundy/70 leading-relaxed">
+              Cuéntanos qué buscas y te atenderemos directamente en el chat de la tienda.
+            </p>
+            <form onSubmit={send} className="mt-6 flex flex-col sm:flex-row gap-3">
+              <input
+                value={msg}
+                onChange={(e) => setMsg(e.target.value)}
+                placeholder="Escribe tu mensaje…"
+                aria-label="Mensaje para WhatsApp"
+                className="flex-1 rounded-md bg-ivory border border-gold/30 px-4 py-3 text-sm text-burgundy placeholder:text-burgundy/40 outline-none focus:border-gold"
+              />
+              <button
+                type="submit"
+                className="inline-flex items-center justify-center gap-2 rounded-md bg-burgundy px-6 py-3 text-sm text-ivory hover:bg-gradient-gold hover:text-burgundy transition"
+              >
+                <MessageCircle className="w-4 h-4" /> Enviar
+              </button>
+            </form>
+            <div className="mt-6 space-y-2 text-sm text-burgundy/80">
+              <p className="flex items-start gap-2"><MapPin className="w-4 h-4 text-gold mt-0.5 shrink-0" /> Carrera 20A #50-66, Barrio Álamos Norte, Neiva (Huila)</p>
+              <p className="flex items-center gap-2"><Phone className="w-4 h-4 text-gold" /> +57 315 733 5368</p>
+            </div>
+          </div>
         </div>
       </section>
 
       <div className="bg-gradient-burgundy text-ivory">
         <div className="mx-auto max-w-7xl px-6 py-8 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <div>
-            <div className="font-serif text-2xl text-gold">Luz Divina</div>
-            <p className="mt-1 text-xs text-ivory/70">Fe, devoción y tradición desde 1962</p>
+            <div className="font-serif text-2xl text-gold">Artículos Religiosos Getsemaní</div>
           </div>
 
           <nav className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-ivory/85">
@@ -75,8 +90,8 @@ export function Footer() {
           </nav>
 
           <div className="flex flex-col gap-2 text-xs text-ivory/75">
-            <span className="flex items-center gap-2"><Mail className="w-3.5 h-3.5 text-gold" /> hola@luzdivina.com</span>
-            <span className="flex items-center gap-2"><Phone className="w-3.5 h-3.5 text-gold" /> +34 900 123 456</span>
+            <span className="flex items-center gap-2"><Mail className="w-3.5 h-3.5 text-gold" /> getsemani.neiva@gmail.com</span>
+            <span className="flex items-center gap-2"><Phone className="w-3.5 h-3.5 text-gold" /> +57 315 733 5368</span>
           </div>
 
           <div className="flex gap-2">
@@ -88,7 +103,7 @@ export function Footer() {
 
         <div className="border-t border-gold/20">
           <p className="mx-auto max-w-7xl px-6 py-4 text-[11px] text-ivory/55">
-            © {new Date().getFullYear()} Luz Divina · Todos los derechos reservados
+            © {new Date().getFullYear()} Artículos Religiosos Getsemaní · Todos los derechos reservados
           </p>
         </div>
       </div>

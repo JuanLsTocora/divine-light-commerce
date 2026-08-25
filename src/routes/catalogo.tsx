@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { z } from "zod";
-import { categories, materials, products, type Category } from "@/lib/products";
+import { categories, formatCOP, materials, products, type Category } from "@/lib/products";
 import { ProductCard } from "@/components/site/ProductCard";
 import { Ornament } from "@/components/site/Ornament";
 import { BackHome } from "@/components/site/BackHome";
@@ -14,7 +14,7 @@ export const Route = createFileRoute("/catalogo")({
   validateSearch: searchSchema,
   head: () => ({
     meta: [
-      { title: "Catálogo · Luz Divina" },
+      { title: "Catálogo · Artículos Religiosos Getsemaní" },
       { name: "description", content: "Explora todo el catálogo de artículos religiosos: imágenes, rosarios, velas, biblias y piezas litúrgicas." },
     ],
   }),
@@ -25,7 +25,7 @@ function Catalogo() {
   const { cat } = Route.useSearch();
   const [category, setCategory] = useState<Category | "todos">((cat as Category) || "todos");
   const [material, setMaterial] = useState<string>("todos");
-  const [maxPrice, setMaxPrice] = useState<number>(400);
+  const [maxPrice, setMaxPrice] = useState<number>(1500000);
 
   const filtered = products.filter((p) =>
     (category === "todos" || p.category === category) &&
@@ -71,8 +71,8 @@ function Catalogo() {
 
           <div className="bg-card border border-border rounded-lg p-6 shadow-card-warm">
             <h3 className="font-serif text-burgundy text-lg mb-4">Precio máximo</h3>
-            <input type="range" min={10} max={400} step={10} value={maxPrice} onChange={(e) => setMaxPrice(+e.target.value)} className="w-full accent-[var(--gold)]" />
-            <div className="text-sm text-burgundy mt-2 font-medium">Hasta €{maxPrice}</div>
+            <input type="range" min={50000} max={1500000} step={10000} value={maxPrice} onChange={(e) => setMaxPrice(+e.target.value)} className="w-full accent-[var(--gold)]" />
+            <div className="text-sm text-burgundy mt-2 font-medium">Hasta {formatCOP(maxPrice)}</div>
           </div>
         </aside>
 

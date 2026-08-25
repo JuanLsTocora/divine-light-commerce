@@ -1,7 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useState } from "react";
 import { Minus, Plus, ShoppingBag, ShieldCheck, Truck } from "lucide-react";
-import { getProduct, getRelated } from "@/lib/products";
+import { formatCOP, getProduct, getRelated } from "@/lib/products";
 import { useCart } from "@/lib/cart";
 import { ProductCard } from "@/components/site/ProductCard";
 import { Ornament } from "@/components/site/Ornament";
@@ -16,7 +16,7 @@ export const Route = createFileRoute("/producto/$id")({
   head: ({ loaderData }) => ({
     meta: loaderData
       ? [
-          { title: `${loaderData.product.name} · Luz Divina` },
+          { title: `${loaderData.product.name} · Artículos Religiosos Getsemaní` },
           { name: "description", content: loaderData.product.shortDescription },
           { property: "og:title", content: loaderData.product.name },
           { property: "og:description", content: loaderData.product.shortDescription },
@@ -65,7 +65,7 @@ function ProductPage() {
           <div>
             <p className="text-gold tracking-[0.3em] text-xs uppercase mb-3">{product.material}</p>
             <h1 className="font-serif text-4xl md:text-5xl text-burgundy leading-tight">{product.name}</h1>
-            <div className="mt-6 font-serif text-3xl text-burgundy">€{product.price.toFixed(2)}</div>
+            <div className="mt-6 font-serif text-3xl text-burgundy">{formatCOP(product.price)}</div>
             <p className="mt-6 text-muted-foreground leading-relaxed">{product.description}</p>
 
             <dl className="mt-8 grid grid-cols-2 gap-4 text-sm">
@@ -94,7 +94,7 @@ function ProductPage() {
             </div>
 
             <div className="mt-8 grid grid-cols-2 gap-4 text-sm">
-              <div className="flex items-center gap-2 text-burgundy"><Truck className="w-4 h-4 text-gold" /> Envío gratis +50€</div>
+              <div className="flex items-center gap-2 text-burgundy"><Truck className="w-4 h-4 text-gold" /> Envío gratis desde $250.000</div>
               <div className="flex items-center gap-2 text-burgundy"><ShieldCheck className="w-4 h-4 text-gold" /> Pago seguro</div>
             </div>
           </div>
