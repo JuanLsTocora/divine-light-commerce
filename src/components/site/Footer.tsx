@@ -36,26 +36,42 @@ export function Footer() {
       </section>
 
       <section className="bg-cream py-16">
-        <div className="mx-auto max-w-2xl px-6 text-center">
-          <h2 className="font-serif text-2xl text-burgundy">Escríbenos por WhatsApp</h2>
-          <p className="mt-3 text-sm text-burgundy/70 leading-relaxed">
-            Cuéntanos qué buscas y te atenderemos directamente en el chat de la tienda.
-          </p>
-          <form onSubmit={send} className="mt-8 flex flex-col sm:flex-row gap-3">
-            <input
-              value={msg}
-              onChange={(e) => setMsg(e.target.value)}
-              placeholder="Escribe tu mensaje…"
-              aria-label="Mensaje para WhatsApp"
-              className="flex-1 rounded-md bg-ivory border border-gold/30 px-4 py-3 text-sm text-burgundy placeholder:text-burgundy/40 outline-none focus:border-gold"
+        <div className="mx-auto max-w-6xl px-6 grid gap-10 md:grid-cols-2 items-center">
+          <div className="rounded-2xl overflow-hidden border border-gold/40 shadow-warm">
+            <iframe
+              title="Ubicación de Artículos Religiosos Getsemaní"
+              src="https://www.google.com/maps?q=Carrera+20A+%2350-66,+Barrio+Alamos+Norte,+Neiva,+Huila,+Colombia&output=embed"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="w-full h-72 border-0"
             />
-            <button
-              type="submit"
-              className="inline-flex items-center justify-center gap-2 rounded-md bg-burgundy px-6 py-3 text-sm text-ivory hover:bg-gradient-gold hover:text-burgundy transition"
-            >
-              <MessageCircle className="w-4 h-4" /> Enviar
-            </button>
-          </form>
+          </div>
+
+          <div>
+            <h2 className="font-serif text-2xl text-burgundy">Escríbenos por WhatsApp</h2>
+            <p className="mt-3 text-sm text-burgundy/70 leading-relaxed">
+              Cuéntanos qué buscas y te atenderemos directamente en el chat de la tienda.
+            </p>
+            <form onSubmit={send} className="mt-6 flex flex-col sm:flex-row gap-3">
+              <input
+                value={msg}
+                onChange={(e) => setMsg(e.target.value)}
+                placeholder="Escribe tu mensaje…"
+                aria-label="Mensaje para WhatsApp"
+                className="flex-1 rounded-md bg-ivory border border-gold/30 px-4 py-3 text-sm text-burgundy placeholder:text-burgundy/40 outline-none focus:border-gold"
+              />
+              <button
+                type="submit"
+                className="inline-flex items-center justify-center gap-2 rounded-md bg-burgundy px-6 py-3 text-sm text-ivory hover:bg-gradient-gold hover:text-burgundy transition"
+              >
+                <MessageCircle className="w-4 h-4" /> Enviar
+              </button>
+            </form>
+            <div className="mt-6 space-y-2 text-sm text-burgundy/80">
+              <p className="flex items-start gap-2"><MapPin className="w-4 h-4 text-gold mt-0.5 shrink-0" /> Carrera 20A #50-66, Barrio Álamos Norte, Neiva (Huila)</p>
+              <p className="flex items-center gap-2"><Phone className="w-4 h-4 text-gold" /> +57 315 733 5368</p>
+            </div>
+          </div>
         </div>
       </section>
 
