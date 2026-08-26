@@ -1,8 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { Minus, Plus, Trash2, CheckCircle2 } from "lucide-react";
+import { Minus, Plus, Trash2, CheckCircle2, MessageCircle, Truck } from "lucide-react";
 import { useCart } from "@/lib/cart";
 import { formatCOP } from "@/lib/products";
+import {
+  getShippingOption,
+  missingForFreeShipping,
+  shippingCost,
+  shippingOptions,
+} from "@/lib/shipping";
+import { cartMessage, openWhatsApp } from "@/lib/whatsapp";
 import { Ornament } from "@/components/site/Ornament";
 import { BackHome } from "@/components/site/BackHome";
 
@@ -19,8 +26,12 @@ export const Route = createFileRoute("/carrito")({
 function Cart() {
   const { detailed, setQty, remove, subtotal, clear } = useCart();
   const [done, setDone] = useState(false);
-  const envio = subtotal >= 250000 || subtotal === 0 ? 0 : 15000;
+  const [shippingId, setShippingId] = useState(shippingOptions[1].id);
+  const [confirmed, setConfirmed] = useState<string | null>(null);
+  const option = getShippingOption(shippingId);
+  const envio = shippingCost(option, subtotal);
   const total = subtotal + envio;
+  const falta = missingForFreeShipping(subtotal);
 
   if (done) {
     return (
@@ -28,10 +39,14 @@ function Cart() {
         <CheckCircle2 className="w-16 h-16 text-gold mx-auto mb-6" />
         <h1 className="font-serif text-4xl text-burgundy">¡Gracias por tu pedido!</h1>
         <p className="mt-4 text-muted-foreground">Hemos recibido tu encargo y te enviaremos un correo con la confirmación. Que esta compra sea fuente de bendiciones.</p>
+        {confirmed && (
+          <p className="mt-3 text-sm text-burgundy">Método de entrega elegido: <span className="font-medium">{confirmed}</span></p>
+        )}
         <Link to="/catalogo" className="mt-8 inline-block px-8 py-3 rounded-full bg-burgundy text-ivory hover:bg-gradient-gold hover:text-burgundy transition">Seguir explorando</Link>
       </div>
     );
   }
+
 
   if (detailed.length === 0) {
     return (
