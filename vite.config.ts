@@ -7,6 +7,11 @@
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
 export default defineConfig({
+  vite: {
+    // Base path necesaria para que CSS/JS/imágenes carguen correctamente
+    // desde la subcarpeta del hosting (ej: /test_getsemani/)
+    base: "/test_getsemani/",
+  },
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this

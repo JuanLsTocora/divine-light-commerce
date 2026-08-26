@@ -10,6 +10,8 @@ export const getRouter = () => {
     context: { queryClient },
     scrollRestoration: true,
     defaultPreloadStaleTime: 0,
+    // Base path necesaria cuando la app corre en una subcarpeta del hosting
+    basepath: "/test_getsemani",
   });
 
   return router;
