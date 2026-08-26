@@ -88,13 +88,56 @@ function Cart() {
             </div>
           ))}
           <button onClick={clear} className="text-xs text-muted-foreground hover:text-destructive">Vaciar carrito</button>
+
+          <div className="bg-card border border-border rounded-lg p-6 shadow-card-warm mt-6">
+            <div className="flex items-center gap-2 mb-4">
+              <Truck className="w-4 h-4 text-gold" />
+              <h2 className="font-serif text-xl text-burgundy">Opciones de envío</h2>
+            </div>
+            <div className="space-y-3">
+              {shippingOptions.map((o) => {
+                const cost = shippingCost(o, subtotal);
+                const active = o.id === shippingId;
+                return (
+                  <label
+                    key={o.id}
+                    className={`flex items-start gap-3 rounded-md border p-4 cursor-pointer transition ${active ? "border-gold bg-cream" : "border-border hover:border-gold/60"}`}
+                  >
+                    <input
+                      type="radio"
+                      name="envio"
+                      value={o.id}
+                      checked={active}
+                      onChange={() => setShippingId(o.id)}
+                      className="mt-1 accent-[var(--gold)]"
+                    />
+                    <span className="flex-1">
+                      <span className="block font-medium text-burgundy text-sm">{o.name}</span>
+                      <span className="block text-xs text-muted-foreground mt-0.5">{o.eta}</span>
+                    </span>
+                    <span className="font-serif text-burgundy whitespace-nowrap">
+                      {cost === 0 ? "Gratis" : formatCOP(cost)}
+                    </span>
+                  </label>
+                );
+              })}
+            </div>
+            {falta > 0 && (
+              <p className="mt-4 text-xs text-burgundy/70">
+                Te faltan {formatCOP(falta)} para obtener envío gratis.
+              </p>
+            )}
+          </div>
         </div>
 
         <aside className="bg-gradient-warm border border-gold/40 rounded-lg p-8 h-fit shadow-warm">
           <h2 className="font-serif text-2xl text-burgundy mb-6">Resumen</h2>
           <dl className="space-y-3 text-sm">
             <div className="flex justify-between"><dt className="text-muted-foreground">Subtotal</dt><dd className="text-burgundy">{formatCOP(subtotal)}</dd></div>
-            <div className="flex justify-between"><dt className="text-muted-foreground">Envío</dt><dd className="text-burgundy">{envio === 0 ? "Gratis" : formatCOP(envio)}</dd></div>
+            <div className="flex justify-between gap-4">
+              <dt className="text-muted-foreground">Envío · {option.name}</dt>
+              <dd className="text-burgundy whitespace-nowrap">{envio === 0 ? "Gratis" : formatCOP(envio)}</dd>
+            </div>
           </dl>
           <div className="my-5 border-t border-gold/30" />
           <div className="flex justify-between items-baseline">
@@ -102,16 +145,40 @@ function Cart() {
             <span className="font-serif text-3xl text-burgundy">{formatCOP(total)}</span>
           </div>
 
-          <form onSubmit={(e) => { e.preventDefault(); clear(); setDone(true); }} className="mt-6 space-y-3">
+          <button
+            type="button"
+            onClick={() =>
+              openWhatsApp(
+                cartMessage(detailed, {
+                  subtotal,
+                  shippingName: option.name,
+                  shippingCost: envio,
+                  total,
+                }),
+              )
+            }
+            className="mt-6 w-full h-12 rounded-full bg-gradient-gold text-burgundy font-medium tracking-wide flex items-center justify-center gap-2 shadow-warm hover:scale-[1.02] transition-transform"
+          >
+            <MessageCircle className="w-4 h-4" /> Pedir por WhatsApp
+          </button>
+
+          <form onSubmit={(e) => { e.preventDefault(); setConfirmed(option.name); clear(); setDone(true); }} className="mt-6 space-y-3">
             <input required placeholder="Nombre completo" className="w-full h-11 px-4 rounded-md bg-cream border border-border focus:outline-none focus:border-gold text-sm" />
             <input required type="email" placeholder="Correo electrónico" className="w-full h-11 px-4 rounded-md bg-cream border border-border focus:outline-none focus:border-gold text-sm" />
-            <input required placeholder="Dirección de envío" className="w-full h-11 px-4 rounded-md bg-cream border border-border focus:outline-none focus:border-gold text-sm" />
+            {option.id !== "tienda" && (
+              <input required placeholder="Dirección de envío" className="w-full h-11 px-4 rounded-md bg-cream border border-border focus:outline-none focus:border-gold text-sm" />
+            )}
             <input required placeholder="Número de tarjeta" className="w-full h-11 px-4 rounded-md bg-cream border border-border focus:outline-none focus:border-gold text-sm" />
+            <div className="rounded-md bg-cream/70 border border-gold/30 px-4 py-3 text-xs text-burgundy/80 space-y-1">
+              <div className="flex justify-between"><span>Envío ({option.name})</span><span>{envio === 0 ? "Gratis" : formatCOP(envio)}</span></div>
+              <div className="flex justify-between font-medium text-burgundy"><span>Total a pagar</span><span>{formatCOP(total)}</span></div>
+            </div>
             <button className="w-full h-12 rounded-full bg-burgundy text-ivory hover:bg-gradient-gold hover:text-burgundy transition font-medium tracking-wide">
               Confirmar pedido
             </button>
             <p className="text-[11px] text-center text-muted-foreground">Pago cifrado y protegido</p>
           </form>
+
         </aside>
       </div>
     <BackHome />
