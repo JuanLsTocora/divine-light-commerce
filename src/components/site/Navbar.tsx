@@ -12,6 +12,7 @@ export function Navbar() {
     { to: "/", label: "Inicio" },
     { to: "/catalogo", label: "Catálogo" },
     { to: "/nosotros", label: "Nosotros" },
+    { to: "/ubicacion", label: "Ubicación" },
     { to: "/contacto", label: "Contacto" },
     { to: "/carrito", label: "Mi pedido" },
   ] as const;

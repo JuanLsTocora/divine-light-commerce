@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Facebook, Instagram, Youtube, Mail, Phone, MapPin, Sparkles, Leaf, Church, MessageCircle } from "lucide-react";
 import { useState } from "react";
+import { defaultMessage, openWhatsApp } from "@/lib/whatsapp";
 
 const values = [
   { icon: Sparkles, title: "Calidad artesanal", text: "Cada pieza se selecciona por su hechura y su capacidad de inspirar la oración." },
@@ -10,12 +11,10 @@ const values = [
 
 export function Footer() {
   const [msg, setMsg] = useState("");
-  const phone = "573157335368";
 
   const send = (e: React.FormEvent) => {
     e.preventDefault();
-    const text = msg.trim() || "Hola, me gustaría más información sobre Artículos Religiosos Getsemaní.";
-    window.open(`https://wa.me/${phone}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+    openWhatsApp(msg.trim() || defaultMessage());
     setMsg("");
   };
 
@@ -85,6 +84,7 @@ export function Footer() {
             <Link to="/" className="hover:text-gold">Inicio</Link>
             <Link to="/catalogo" className="hover:text-gold">Catálogo</Link>
             <Link to="/nosotros" className="hover:text-gold">Nosotros</Link>
+            <Link to="/ubicacion" className="hover:text-gold">Ubicación</Link>
             <Link to="/contacto" className="hover:text-gold">Contacto</Link>
             <Link to="/carrito" className="hover:text-gold">Mi pedido</Link>
           </nav>
