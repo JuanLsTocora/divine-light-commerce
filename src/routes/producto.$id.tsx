@@ -1,8 +1,10 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useState } from "react";
-import { Minus, Plus, ShoppingBag, ShieldCheck, Truck } from "lucide-react";
+import { Minus, Plus, ShoppingBag, ShieldCheck, Truck, MessageCircle } from "lucide-react";
 import { formatCOP, getProduct, getRelated } from "@/lib/products";
 import { useCart } from "@/lib/cart";
+import { freeShippingLabel } from "@/lib/shipping";
+import { openWhatsApp, productMessage } from "@/lib/whatsapp";
 import { ProductCard } from "@/components/site/ProductCard";
 import { Ornament } from "@/components/site/Ornament";
 import { BackHome } from "@/components/site/BackHome";
@@ -93,8 +95,20 @@ function ProductPage() {
               </button>
             </div>
 
+            <button
+              type="button"
+              onClick={() =>
+                openWhatsApp(
+                  productMessage(product, qty, typeof window !== "undefined" ? window.location.href : undefined),
+                )
+              }
+              className="mt-4 w-full h-12 rounded-full bg-gradient-gold text-burgundy font-medium tracking-wide flex items-center justify-center gap-2 shadow-warm hover:scale-[1.02] transition-transform"
+            >
+              <MessageCircle className="w-4 h-4" /> Preguntar por WhatsApp
+            </button>
+
             <div className="mt-8 grid grid-cols-2 gap-4 text-sm">
-              <div className="flex items-center gap-2 text-burgundy"><Truck className="w-4 h-4 text-gold" /> Envío gratis desde $250.000</div>
+              <div className="flex items-center gap-2 text-burgundy"><Truck className="w-4 h-4 text-gold" /> {freeShippingLabel()}</div>
               <div className="flex items-center gap-2 text-burgundy"><ShieldCheck className="w-4 h-4 text-gold" /> Pago seguro</div>
             </div>
           </div>
