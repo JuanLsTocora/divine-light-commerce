@@ -1,6 +1,6 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
-import { Minus, Plus, Trash2, CheckCircle2, MessageCircle, Truck } from "lucide-react";
+import { Minus, Plus, Trash2, MessageCircle, Truck } from "lucide-react";
 import { useCart } from "@/lib/cart";
 import { formatCOP } from "@/lib/products";
 import {
@@ -10,6 +10,7 @@ import {
   shippingOptions,
 } from "@/lib/shipping";
 import { cartMessage, openWhatsApp } from "@/lib/whatsapp";
+import { makeOrderNumber, saveOrder, toOrderLines, type Order } from "@/lib/order";
 import { Ornament } from "@/components/site/Ornament";
 import { BackHome } from "@/components/site/BackHome";
 
@@ -25,27 +26,34 @@ export const Route = createFileRoute("/carrito")({
 
 function Cart() {
   const { detailed, setQty, remove, subtotal, clear } = useCart();
-  const [done, setDone] = useState(false);
+  const navigate = useNavigate();
   const [shippingId, setShippingId] = useState(shippingOptions[1].id);
-  const [confirmed, setConfirmed] = useState<string | null>(null);
   const option = getShippingOption(shippingId);
   const envio = shippingCost(option, subtotal);
   const total = subtotal + envio;
   const falta = missingForFreeShipping(subtotal);
 
-  if (done) {
-    return (
-      <div className="mx-auto max-w-2xl px-6 py-32 text-center">
-        <CheckCircle2 className="w-16 h-16 text-gold mx-auto mb-6" />
-        <h1 className="font-serif text-4xl text-burgundy">¡Gracias por tu pedido!</h1>
-        <p className="mt-4 text-muted-foreground">Hemos recibido tu encargo y te enviaremos un correo con la confirmación. Que esta compra sea fuente de bendiciones.</p>
-        {confirmed && (
-          <p className="mt-3 text-sm text-burgundy">Método de entrega elegido: <span className="font-medium">{confirmed}</span></p>
-        )}
-        <Link to="/catalogo" className="mt-8 inline-block px-8 py-3 rounded-full bg-burgundy text-ivory hover:bg-gradient-gold hover:text-burgundy transition">Seguir explorando</Link>
-      </div>
-    );
-  }
+  const handleCheckout = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const form = new FormData(e.currentTarget);
+    const order: Order = {
+      number: makeOrderNumber(),
+      date: new Date().toISOString(),
+      name: String(form.get("nombre") ?? ""),
+      email: String(form.get("correo") ?? ""),
+      address: form.get("direccion") ? String(form.get("direccion")) : undefined,
+      shippingName: option.name,
+      shippingCost: envio,
+      subtotal,
+      total,
+      lines: toOrderLines(detailed),
+    };
+    saveOrder(order);
+    clear();
+    navigate({ to: "/confirmacion" });
+  };
+
+
 
 
   if (detailed.length === 0) {
@@ -162,13 +170,13 @@ function Cart() {
             <MessageCircle className="w-4 h-4" /> Pedir por WhatsApp
           </button>
 
-          <form onSubmit={(e) => { e.preventDefault(); setConfirmed(option.name); clear(); setDone(true); }} className="mt-6 space-y-3">
-            <input required placeholder="Nombre completo" className="w-full h-11 px-4 rounded-md bg-cream border border-border focus:outline-none focus:border-gold text-sm" />
-            <input required type="email" placeholder="Correo electrónico" className="w-full h-11 px-4 rounded-md bg-cream border border-border focus:outline-none focus:border-gold text-sm" />
+          <form onSubmit={handleCheckout} className="mt-6 space-y-3">
+            <input required name="nombre" placeholder="Nombre completo" className="w-full h-11 px-4 rounded-md bg-cream border border-border focus:outline-none focus:border-gold text-sm" />
+            <input required name="correo" type="email" placeholder="Correo electrónico" className="w-full h-11 px-4 rounded-md bg-cream border border-border focus:outline-none focus:border-gold text-sm" />
             {option.id !== "tienda" && (
-              <input required placeholder="Dirección de envío" className="w-full h-11 px-4 rounded-md bg-cream border border-border focus:outline-none focus:border-gold text-sm" />
+              <input required name="direccion" placeholder="Dirección de envío" className="w-full h-11 px-4 rounded-md bg-cream border border-border focus:outline-none focus:border-gold text-sm" />
             )}
-            <input required placeholder="Número de tarjeta" className="w-full h-11 px-4 rounded-md bg-cream border border-border focus:outline-none focus:border-gold text-sm" />
+            <input required name="tarjeta" placeholder="Número de tarjeta" className="w-full h-11 px-4 rounded-md bg-cream border border-border focus:outline-none focus:border-gold text-sm" />
             <div className="rounded-md bg-cream/70 border border-gold/30 px-4 py-3 text-xs text-burgundy/80 space-y-1">
               <div className="flex justify-between"><span>Envío ({option.name})</span><span>{envio === 0 ? "Gratis" : formatCOP(envio)}</span></div>
               <div className="flex justify-between font-medium text-burgundy"><span>Total a pagar</span><span>{formatCOP(total)}</span></div>
