@@ -36,14 +36,14 @@ function Admin() {
       <form
         onSubmit={(e) => {
           e.preventDefault();
-          setError(true);
+          window.location.href = "http://localhost/PHP/Antigravity%20PRUEBA/GETSEMANI-SENA/getsemani/";
         }}
         className="mt-10 rounded-lg border border-gold/40 bg-gradient-warm p-8 shadow-warm space-y-3"
       >
         <input
           required
-          type="email"
-          placeholder="Correo del administrador"
+          type="text"
+          placeholder="Usuario del administrador"
           className="w-full h-11 px-4 rounded-md bg-cream border border-border focus:outline-none focus:border-gold text-sm"
         />
         <input

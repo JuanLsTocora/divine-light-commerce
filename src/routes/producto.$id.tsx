@@ -1,7 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useState } from "react";
 import { Minus, Plus, ShoppingBag, ShieldCheck, Truck, MessageCircle } from "lucide-react";
-import { formatCOP, getProduct, getRelated } from "@/lib/products";
+import { formatCOP, getProduct, getRelated, fetchProducts } from "@/lib/products";
 import { useCart } from "@/lib/cart";
 import { freeShippingLabel } from "@/lib/shipping";
 import { openWhatsApp, productMessage } from "@/lib/whatsapp";
@@ -10,10 +10,11 @@ import { Ornament } from "@/components/site/Ornament";
 import { BackHome } from "@/components/site/BackHome";
 
 export const Route = createFileRoute("/producto/$id")({
-  loader: ({ params }) => {
-    const product = getProduct(params.id);
+  loader: async ({ params }) => {
+    const products = await fetchProducts();
+    const product = getProduct(products, params.id);
     if (!product) throw notFound();
-    return { product, related: getRelated(product.id, product.category) };
+    return { product, related: getRelated(products, product.id, product.category) };
   },
   head: ({ loaderData }) => ({
     meta: loaderData

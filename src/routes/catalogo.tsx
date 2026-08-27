@@ -1,10 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { z } from "zod";
-import { categories, formatCOP, materials, products, type Category } from "@/lib/products";
+import { useProducts, formatCOP, getCategories, getMaterials, type Category } from "@/lib/products";
 import { ProductCard } from "@/components/site/ProductCard";
 import { Ornament } from "@/components/site/Ornament";
 import { BackHome } from "@/components/site/BackHome";
+import { Loader2 } from "lucide-react";
 
 const searchSchema = z.object({
   cat: z.string().optional(),
@@ -26,6 +27,11 @@ function Catalogo() {
   const [category, setCategory] = useState<Category | "todos">((cat as Category) || "todos");
   const [material, setMaterial] = useState<string>("todos");
   const [maxPrice, setMaxPrice] = useState<number>(1500000);
+
+  const { data: products = [], isLoading, isError } = useProducts();
+
+  const categories = getCategories(products);
+  const materials = getMaterials(products);
 
   const filtered = products.filter((p) =>
     (category === "todos" || p.category === category) &&
@@ -77,13 +83,26 @@ function Catalogo() {
         </aside>
 
         <section>
-          <p className="text-sm text-muted-foreground mb-6">{filtered.length} productos</p>
-          {filtered.length === 0 ? (
-            <div className="py-20 text-center text-muted-foreground">No hay productos con esos filtros.</div>
-          ) : (
-            <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
-              {filtered.map((p) => <ProductCard key={p.id} product={p} />)}
+          {isLoading ? (
+            <div className="py-20 text-center text-muted-foreground flex flex-col items-center justify-center">
+              <Loader2 className="w-8 h-8 animate-spin text-gold mb-4" />
+              <p>Cargando catálogo...</p>
             </div>
+          ) : isError ? (
+            <div className="py-20 text-center text-destructive">
+              Error al cargar los productos. Por favor intenta más tarde.
+            </div>
+          ) : (
+            <>
+              <p className="text-sm text-muted-foreground mb-6">{filtered.length} productos</p>
+              {filtered.length === 0 ? (
+                <div className="py-20 text-center text-muted-foreground">No hay productos con esos filtros.</div>
+              ) : (
+                <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+                  {filtered.map((p) => <ProductCard key={p.id} product={p} />)}
+                </div>
+              )}
+            </>
           )}
         </section>
       </div>
@@ -91,3 +110,4 @@ function Catalogo() {
     </div>
   );
 }
+

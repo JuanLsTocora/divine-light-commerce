@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-import { products, type Product } from "./products";
+import { useProducts, type Product } from "./products";
 
 interface CartItem { id: string; qty: number }
 interface CartCtx {
@@ -19,6 +19,8 @@ const KEY = "luzdivina-cart";
 export function CartProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
   const [hydrated, setHydrated] = useState(false);
+  
+  const { data: products = [] } = useProducts();
 
   useEffect(() => {
     try {
@@ -44,7 +46,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const clear = () => setItems([]);
 
   const detailed = items
-    .map((i) => ({ product: products.find((p) => p.id === i.id)!, qty: i.qty }))
+    .map((i) => ({ product: products.find((p) => String(p.id) === String(i.id))!, qty: i.qty }))
     .filter((x) => x.product);
   const count = items.reduce((a, b) => a + b.qty, 0);
   const subtotal = detailed.reduce((a, b) => a + b.product.price * b.qty, 0);
