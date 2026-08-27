@@ -1,12 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Loader2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import hero from "@/assets/hero.jpg";
 import hero2 from "@/assets/hero-2.jpg";
 import hero3 from "@/assets/hero-3.jpg";
-import { products } from "@/lib/products";
+import { useProducts } from "@/lib/products";
 import { ProductCard } from "@/components/site/ProductCard";
-
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -28,6 +27,7 @@ const slides = [
 
 function Home() {
   const [i, setI] = useState(0);
+  const { data: products = [], isLoading } = useProducts();
 
   useEffect(() => {
     const t = setInterval(() => setI((p) => (p + 1) % slides.length), 6000);
@@ -35,12 +35,12 @@ function Home() {
   }, []);
 
   const go = (n: number) => setI((p) => (p + n + slides.length) % slides.length);
-  const bestSellers = products.filter((p) => p.featured).slice(0, 4);
+  // Tomamos los 4 primeros productos como destacados
+  const bestSellers = products.slice(0, 4);
 
   return (
     <>
     <section className="relative min-h-[88vh] flex items-center overflow-hidden">
-
       <div className="absolute inset-0">
         {slides.map((s, idx) => (
           <img
@@ -119,11 +119,18 @@ function Home() {
             Ver todo el catálogo
           </Link>
         </div>
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {bestSellers.map((p) => (
-            <ProductCard key={p.id} product={p} />
-          ))}
-        </div>
+        
+        {isLoading ? (
+          <div className="py-20 text-center flex flex-col items-center justify-center">
+            <Loader2 className="w-8 h-8 animate-spin text-gold mb-4" />
+          </div>
+        ) : (
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {bestSellers.map((p) => (
+              <ProductCard key={p.id} product={p} />
+            ))}
+          </div>
+        )}
       </div>
     </section>
     </>

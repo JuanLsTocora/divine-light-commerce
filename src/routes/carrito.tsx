@@ -28,29 +28,65 @@ function Cart() {
   const { detailed, setQty, remove, subtotal, clear } = useCart();
   const navigate = useNavigate();
   const [shippingId, setShippingId] = useState(shippingOptions[1].id);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const option = getShippingOption(shippingId);
   const envio = shippingCost(option, subtotal);
   const total = subtotal + envio;
   const falta = missingForFreeShipping(subtotal);
 
-  const handleCheckout = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleCheckout = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const form = new FormData(e.currentTarget);
-    const order: Order = {
-      number: makeOrderNumber(),
-      date: new Date().toISOString(),
-      name: String(form.get("nombre") ?? ""),
-      email: String(form.get("correo") ?? ""),
-      address: form.get("direccion") ? String(form.get("direccion")) : undefined,
-      shippingName: option.name,
-      shippingCost: envio,
-      subtotal,
-      total,
-      lines: toOrderLines(detailed),
-    };
-    saveOrder(order);
-    clear();
-    navigate({ to: "/confirmacion" });
+    if (isSubmitting) return;
+    setIsSubmitting(true);
+    
+    try {
+      const form = new FormData(e.currentTarget);
+      const lines = toOrderLines(detailed);
+      const metodo_pago = String(form.get("metodo_pago") ?? "");
+      
+      const res = await fetch("http://localhost/PHP/Antigravity%20PRUEBA/GETSEMANI-SENA/getsemani/api_tienda.php?action=crear_pedido", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          total,
+          metodo_pago: `Pedido Web - ${metodo_pago}`,
+          lines: lines.map(l => ({ productId: l.id, qty: l.qty, price: l.price }))
+        })
+      });
+      
+      const data = await res.json();
+      if (data.status !== 'success') {
+        throw new Error(data.mensaje || "Error al procesar pedido");
+      }
+
+      const order: Order = {
+        number: makeOrderNumber(),
+        date: new Date().toISOString(),
+        name: String(form.get("nombre") ?? ""),
+        email: String(form.get("correo") ?? ""),
+        address: form.get("direccion") ? String(form.get("direccion")) : undefined,
+        shippingName: option.name,
+        shippingCost: envio,
+        subtotal,
+        total,
+        lines,
+      };
+      saveOrder(order);
+      
+      const msg = cartMessage(detailed, {
+        subtotal,
+        shippingName: option.name,
+        shippingCost: envio,
+        total,
+      }) + `\n\n💵 *Método de pago:* ${metodo_pago}`;
+      openWhatsApp(msg);
+      
+      clear();
+      navigate({ to: "/confirmacion" });
+    } catch (error: any) {
+      alert("Error al procesar el pedido: " + error.message);
+      setIsSubmitting(false);
+    }
   };
 
 
@@ -153,36 +189,24 @@ function Cart() {
             <span className="font-serif text-3xl text-burgundy">{formatCOP(total)}</span>
           </div>
 
-          <button
-            type="button"
-            onClick={() =>
-              openWhatsApp(
-                cartMessage(detailed, {
-                  subtotal,
-                  shippingName: option.name,
-                  shippingCost: envio,
-                  total,
-                }),
-              )
-            }
-            className="mt-6 w-full h-12 rounded-full bg-gradient-gold text-burgundy font-medium tracking-wide flex items-center justify-center gap-2 shadow-warm hover:scale-[1.02] transition-transform"
-          >
-            <MessageCircle className="w-4 h-4" /> Pedir por WhatsApp
-          </button>
-
           <form onSubmit={handleCheckout} className="mt-6 space-y-3">
             <input required name="nombre" placeholder="Nombre completo" className="w-full h-11 px-4 rounded-md bg-cream border border-border focus:outline-none focus:border-gold text-sm" />
             <input required name="correo" type="email" placeholder="Correo electrónico" className="w-full h-11 px-4 rounded-md bg-cream border border-border focus:outline-none focus:border-gold text-sm" />
             {option.id !== "tienda" && (
               <input required name="direccion" placeholder="Dirección de envío" className="w-full h-11 px-4 rounded-md bg-cream border border-border focus:outline-none focus:border-gold text-sm" />
             )}
-            <input required name="tarjeta" placeholder="Número de tarjeta" className="w-full h-11 px-4 rounded-md bg-cream border border-border focus:outline-none focus:border-gold text-sm" />
+            <select required name="metodo_pago" defaultValue="" className="w-full h-11 px-4 rounded-md bg-cream border border-border focus:outline-none focus:border-gold text-sm text-burgundy">
+              <option value="" disabled>Selecciona un método de pago</option>
+              <option value="Nequi">Nequi</option>
+              <option value="Daviplata">Daviplata</option>
+              <option value="Efectivo contra entrega">Efectivo contra entrega</option>
+            </select>
             <div className="rounded-md bg-cream/70 border border-gold/30 px-4 py-3 text-xs text-burgundy/80 space-y-1">
               <div className="flex justify-between"><span>Envío ({option.name})</span><span>{envio === 0 ? "Gratis" : formatCOP(envio)}</span></div>
               <div className="flex justify-between font-medium text-burgundy"><span>Total a pagar</span><span>{formatCOP(total)}</span></div>
             </div>
-            <button className="w-full h-12 rounded-full bg-burgundy text-ivory hover:bg-gradient-gold hover:text-burgundy transition font-medium tracking-wide">
-              Confirmar pedido
+            <button disabled={isSubmitting} className="w-full h-12 rounded-full bg-gradient-gold text-burgundy font-medium tracking-wide disabled:opacity-50 flex items-center justify-center gap-2 shadow-warm hover:scale-[1.02] transition-transform">
+              <MessageCircle className="w-4 h-4" /> {isSubmitting ? "Procesando..." : "Confirmar y Pagar por WhatsApp"}
             </button>
             <p className="text-[11px] text-center text-muted-foreground">Pago cifrado y protegido</p>
           </form>
