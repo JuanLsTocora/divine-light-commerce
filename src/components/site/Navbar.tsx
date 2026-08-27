@@ -1,17 +1,15 @@
 import { Link } from "@tanstack/react-router";
-import { Search, ShoppingCart, Menu, X, Lock } from "lucide-react";
+import { ShoppingCart, Menu, X } from "lucide-react";
 import { useState } from "react";
 import { useCart } from "@/lib/cart";
 
 export function Navbar() {
   const { count } = useCart();
   const [open, setOpen] = useState(false);
-  const [q, setQ] = useState("");
 
   const links = [
     { to: "/", label: "Inicio" },
     { to: "/catalogo", label: "Catálogo" },
-    { to: "/nosotros", label: "Nosotros" },
     { to: "/ubicacion", label: "Ubicación" },
     { to: "/contacto", label: "Contacto" },
     { to: "/carrito", label: "Mi pedido" },
