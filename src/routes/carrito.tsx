@@ -25,27 +25,34 @@ export const Route = createFileRoute("/carrito")({
 
 function Cart() {
   const { detailed, setQty, remove, subtotal, clear } = useCart();
-  const [done, setDone] = useState(false);
+  const navigate = useNavigate();
   const [shippingId, setShippingId] = useState(shippingOptions[1].id);
-  const [confirmed, setConfirmed] = useState<string | null>(null);
   const option = getShippingOption(shippingId);
   const envio = shippingCost(option, subtotal);
   const total = subtotal + envio;
   const falta = missingForFreeShipping(subtotal);
 
-  if (done) {
-    return (
-      <div className="mx-auto max-w-2xl px-6 py-32 text-center">
-        <CheckCircle2 className="w-16 h-16 text-gold mx-auto mb-6" />
-        <h1 className="font-serif text-4xl text-burgundy">¡Gracias por tu pedido!</h1>
-        <p className="mt-4 text-muted-foreground">Hemos recibido tu encargo y te enviaremos un correo con la confirmación. Que esta compra sea fuente de bendiciones.</p>
-        {confirmed && (
-          <p className="mt-3 text-sm text-burgundy">Método de entrega elegido: <span className="font-medium">{confirmed}</span></p>
-        )}
-        <Link to="/catalogo" className="mt-8 inline-block px-8 py-3 rounded-full bg-burgundy text-ivory hover:bg-gradient-gold hover:text-burgundy transition">Seguir explorando</Link>
-      </div>
-    );
-  }
+  const handleCheckout = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const form = new FormData(e.currentTarget);
+    const order: Order = {
+      number: makeOrderNumber(),
+      date: new Date().toISOString(),
+      name: String(form.get("nombre") ?? ""),
+      email: String(form.get("correo") ?? ""),
+      address: form.get("direccion") ? String(form.get("direccion")) : undefined,
+      shippingName: option.name,
+      shippingCost: envio,
+      subtotal,
+      total,
+      lines: toOrderLines(detailed),
+    };
+    saveOrder(order);
+    clear();
+    navigate({ to: "/confirmacion" });
+  };
+
+
 
 
   if (detailed.length === 0) {
