@@ -90,7 +90,6 @@ export function Navbar() {
             </div>
             <Link
               to="/catalogo"
-              search={undefined as never}
               className="h-11 px-6 rounded-full bg-burgundy text-ivory text-sm flex items-center hover:bg-gradient-gold hover:text-burgundy transition"
             >
               Buscar
