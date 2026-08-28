@@ -134,7 +134,7 @@ export function Footer() {
           <nav className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-ivory/85">
             <Link to="/" className="hover:text-gold">Inicio</Link>
             <Link to="/catalogo" className="hover:text-gold">Catálogo</Link>
-            <Link to="/nosotros" className="hover:text-gold">Nosotros</Link>
+            
             <Link to="/ubicacion" className="hover:text-gold">Ubicación</Link>
             <Link to="/contacto" className="hover:text-gold">Contacto</Link>
             <Link to="/carrito" className="hover:text-gold">Mi pedido</Link>
