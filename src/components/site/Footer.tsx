@@ -153,10 +153,16 @@ export function Footer() {
         </div>
 
         <div className="border-t border-gold/20">
-          <p className="mx-auto max-w-7xl px-6 py-4 text-[11px] text-ivory/55">
-            © {new Date().getFullYear()} Artículos Religiosos Getsemaní · Todos los derechos reservados
-          </p>
+          <div className="mx-auto max-w-7xl px-6 py-4 flex items-center justify-between gap-4">
+            <p className="text-[11px] text-ivory/55">
+              © {new Date().getFullYear()} Artículos Religiosos Getsemaní · Todos los derechos reservados
+            </p>
+            <Link to="/admin" className="text-[11px] text-ivory/45 hover:text-gold transition-colors">
+              Administrador
+            </Link>
+          </div>
         </div>
+
       </div>
     </footer>
   );
