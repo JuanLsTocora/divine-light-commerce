@@ -17,7 +17,6 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 backdrop-blur-md bg-[color-mix(in_oklab,var(--ivory)_92%,transparent)] border-b border-[color-mix(in_oklab,var(--gold)_30%,transparent)]">
-      {/* Fila superior: logo + navegación horizontal + acciones */}
       <div className="mx-auto max-w-7xl px-4 sm:px-6 h-20 flex items-center gap-4">
         <button
           onClick={() => setOpen((o) => !o)}
@@ -55,13 +54,6 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-3 ml-auto lg:ml-0">
-          <Link
-            to="/admin"
-            className="hidden sm:inline-flex items-center gap-2 h-10 px-4 rounded-full border border-gold/50 text-burgundy text-xs tracking-wide hover:bg-gradient-gold hover:text-burgundy transition"
-          >
-            <Lock className="w-3.5 h-3.5" /> Administrador
-          </Link>
-
           <Link to="/carrito" className="relative group" aria-label="Ver carrito">
             <ShoppingCart className="w-6 h-6 text-burgundy group-hover:text-gold transition-colors" />
             {count > 0 && (
@@ -70,29 +62,6 @@ export function Navbar() {
               </span>
             )}
           </Link>
-        </div>
-      </div>
-
-      {/* Barra de búsqueda horizontal */}
-      <div className="border-t border-gold/20 bg-cream/60">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 py-3">
-          <form onSubmit={(e) => e.preventDefault()} className="flex items-center gap-2">
-            <div className="relative flex-1">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-burgundy/50" />
-              <input
-                value={q}
-                onChange={(e) => setQ(e.target.value)}
-                placeholder="Buscar artículos sagrados…"
-                className="w-full h-11 pl-11 pr-4 rounded-full bg-ivory border border-border focus:outline-none focus:border-gold text-sm"
-              />
-            </div>
-            <Link
-              to="/catalogo"
-              className="h-11 px-6 rounded-full bg-burgundy text-ivory text-sm flex items-center hover:bg-gradient-gold hover:text-burgundy transition"
-            >
-              Buscar
-            </Link>
-          </form>
         </div>
       </div>
 
@@ -119,13 +88,6 @@ export function Navbar() {
                   {l.label}
                 </Link>
               ))}
-              <Link
-                to="/admin"
-                onClick={() => setOpen(false)}
-                className="mt-4 inline-flex items-center gap-2 h-11 px-5 rounded-full border border-gold/50 text-burgundy text-sm w-fit"
-              >
-                <Lock className="w-4 h-4" /> Administrador
-              </Link>
             </div>
           </nav>
         </>

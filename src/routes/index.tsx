@@ -37,6 +37,8 @@ function Home() {
   const go = (n: number) => setI((p) => (p + n + slides.length) % slides.length);
   // Tomamos los 4 primeros productos como destacados
   const bestSellers = products.slice(0, 4);
+  const latest = products.slice(-4).reverse();
+
 
   return (
     <>
@@ -57,7 +59,6 @@ function Home() {
       </div>
 
       <div className="relative mx-auto max-w-7xl px-6 py-24 text-ivory">
-        <p className="text-gold tracking-[0.4em] text-xs uppercase mb-5">Desde 1962</p>
         <h1 className="font-serif text-5xl md:text-7xl leading-[1.05] max-w-2xl">
           Fe, Devoción <br />
           <span className="text-gold italic">y Espiritualidad</span>
@@ -72,14 +73,9 @@ function Home() {
           >
             Ver Catálogo
           </Link>
-          <Link
-            to="/nosotros"
-            className="px-8 py-4 rounded-full border border-gold/60 text-ivory hover:bg-ivory/10 transition"
-          >
-            Nuestra historia
-          </Link>
         </div>
       </div>
+
 
       <button
         onClick={() => go(-1)}
@@ -133,6 +129,33 @@ function Home() {
         )}
       </div>
     </section>
+
+    <section className="bg-cream py-16">
+      <div className="mx-auto max-w-7xl px-6">
+        <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
+          <div>
+            <p className="text-[10px] tracking-[0.35em] uppercase text-gold mb-2">Recién llegados</p>
+            <h2 className="font-serif text-3xl md:text-4xl text-burgundy">Últimos productos llegados</h2>
+          </div>
+          <Link to="/catalogo" className="text-sm text-burgundy/80 hover:text-gold transition-colors border-b border-gold/40 pb-1">
+            Ver todo el catálogo
+          </Link>
+        </div>
+
+        {isLoading ? (
+          <div className="py-20 text-center flex flex-col items-center justify-center">
+            <Loader2 className="w-8 h-8 animate-spin text-gold mb-4" />
+          </div>
+        ) : (
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {latest.map((p) => (
+              <ProductCard key={p.id} product={p} />
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
+
     </>
   );
 }
