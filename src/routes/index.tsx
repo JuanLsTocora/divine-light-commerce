@@ -37,6 +37,8 @@ function Home() {
   const go = (n: number) => setI((p) => (p + n + slides.length) % slides.length);
   // Tomamos los 4 primeros productos como destacados
   const bestSellers = products.slice(0, 4);
+  const latest = products.slice(-4).reverse();
+
 
   return (
     <>
