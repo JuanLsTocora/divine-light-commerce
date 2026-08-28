@@ -57,7 +57,6 @@ function Home() {
       </div>
 
       <div className="relative mx-auto max-w-7xl px-6 py-24 text-ivory">
-        <p className="text-gold tracking-[0.4em] text-xs uppercase mb-5">Desde 1962</p>
         <h1 className="font-serif text-5xl md:text-7xl leading-[1.05] max-w-2xl">
           Fe, Devoción <br />
           <span className="text-gold italic">y Espiritualidad</span>
@@ -72,14 +71,9 @@ function Home() {
           >
             Ver Catálogo
           </Link>
-          <Link
-            to="/nosotros"
-            className="px-8 py-4 rounded-full border border-gold/60 text-ivory hover:bg-ivory/10 transition"
-          >
-            Nuestra historia
-          </Link>
         </div>
       </div>
+
 
       <button
         onClick={() => go(-1)}
