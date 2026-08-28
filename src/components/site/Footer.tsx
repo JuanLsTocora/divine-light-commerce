@@ -1,13 +1,22 @@
 import { Link } from "@tanstack/react-router";
-import { Facebook, Instagram, Youtube, Mail, Phone, MapPin, Sparkles, Leaf, Church, MessageCircle } from "lucide-react";
+import { Facebook, Instagram, Youtube, Mail, Phone, MapPin, Sparkles, Leaf, Church, MessageCircle, Clock, ExternalLink } from "lucide-react";
 import { useState } from "react";
 import { defaultMessage, openWhatsApp } from "@/lib/whatsapp";
+
+const ADDRESS_QUERY = "Carrera+20A+%2350-66,+Barrio+Alamos+Norte,+Neiva,+Huila,+Colombia";
+
+const schedule = [
+  { day: "Lunes a viernes", hours: "8:00 a. m. – 7:00 p. m." },
+  { day: "Sábados", hours: "8:00 a. m. – 6:00 p. m." },
+  { day: "Domingos y festivos", hours: "Cerrado" },
+];
 
 const values = [
   { icon: Sparkles, title: "Calidad artesanal", text: "Cada pieza se selecciona por su hechura y su capacidad de inspirar la oración." },
   { icon: Leaf, title: "Materiales naturales", text: "Priorizamos maderas noblesa, cera de abeja y linos orgánicos en nuestros productos." },
   { icon: Church, title: "Herencia reverente", text: "Unimos la devoción tradicional con una vida moderna y serena." },
 ];
+
 
 export function Footer() {
   const [msg, setMsg] = useState("");
