@@ -10,7 +10,6 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as UbicacionRouteImport } from './routes/ubicacion'
-import { Route as NosotrosRouteImport } from './routes/nosotros'
 import { Route as ContactoRouteImport } from './routes/contacto'
 import { Route as ConfirmacionRouteImport } from './routes/confirmacion'
 import { Route as CatalogoRouteImport } from './routes/catalogo'
@@ -22,11 +21,6 @@ import { Route as ProductoIdRouteImport } from './routes/producto.$id'
 const UbicacionRoute = UbicacionRouteImport.update({
   id: '/ubicacion',
   path: '/ubicacion',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const NosotrosRoute = NosotrosRouteImport.update({
-  id: '/nosotros',
-  path: '/nosotros',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactoRoute = ContactoRouteImport.update({
@@ -72,7 +66,6 @@ export interface FileRoutesByFullPath {
   '/catalogo': typeof CatalogoRoute
   '/confirmacion': typeof ConfirmacionRoute
   '/contacto': typeof ContactoRoute
-  '/nosotros': typeof NosotrosRoute
   '/ubicacion': typeof UbicacionRoute
   '/producto/$id': typeof ProductoIdRoute
 }
@@ -83,7 +76,6 @@ export interface FileRoutesByTo {
   '/catalogo': typeof CatalogoRoute
   '/confirmacion': typeof ConfirmacionRoute
   '/contacto': typeof ContactoRoute
-  '/nosotros': typeof NosotrosRoute
   '/ubicacion': typeof UbicacionRoute
   '/producto/$id': typeof ProductoIdRoute
 }
@@ -95,7 +87,6 @@ export interface FileRoutesById {
   '/catalogo': typeof CatalogoRoute
   '/confirmacion': typeof ConfirmacionRoute
   '/contacto': typeof ContactoRoute
-  '/nosotros': typeof NosotrosRoute
   '/ubicacion': typeof UbicacionRoute
   '/producto/$id': typeof ProductoIdRoute
 }
@@ -108,7 +99,6 @@ export interface FileRouteTypes {
     | '/catalogo'
     | '/confirmacion'
     | '/contacto'
-    | '/nosotros'
     | '/ubicacion'
     | '/producto/$id'
   fileRoutesByTo: FileRoutesByTo
@@ -119,7 +109,6 @@ export interface FileRouteTypes {
     | '/catalogo'
     | '/confirmacion'
     | '/contacto'
-    | '/nosotros'
     | '/ubicacion'
     | '/producto/$id'
   id:
@@ -130,7 +119,6 @@ export interface FileRouteTypes {
     | '/catalogo'
     | '/confirmacion'
     | '/contacto'
-    | '/nosotros'
     | '/ubicacion'
     | '/producto/$id'
   fileRoutesById: FileRoutesById
@@ -142,7 +130,6 @@ export interface RootRouteChildren {
   CatalogoRoute: typeof CatalogoRoute
   ConfirmacionRoute: typeof ConfirmacionRoute
   ContactoRoute: typeof ContactoRoute
-  NosotrosRoute: typeof NosotrosRoute
   UbicacionRoute: typeof UbicacionRoute
   ProductoIdRoute: typeof ProductoIdRoute
 }
@@ -154,13 +141,6 @@ declare module '@tanstack/react-router' {
       path: '/ubicacion'
       fullPath: '/ubicacion'
       preLoaderRoute: typeof UbicacionRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/nosotros': {
-      id: '/nosotros'
-      path: '/nosotros'
-      fullPath: '/nosotros'
-      preLoaderRoute: typeof NosotrosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contacto': {
@@ -222,7 +202,6 @@ const rootRouteChildren: RootRouteChildren = {
   CatalogoRoute: CatalogoRoute,
   ConfirmacionRoute: ConfirmacionRoute,
   ContactoRoute: ContactoRoute,
-  NosotrosRoute: NosotrosRoute,
   UbicacionRoute: UbicacionRoute,
   ProductoIdRoute: ProductoIdRoute,
 }
