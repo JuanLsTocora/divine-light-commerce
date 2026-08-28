@@ -127,6 +127,33 @@ function Home() {
         )}
       </div>
     </section>
+
+    <section className="bg-cream py-16">
+      <div className="mx-auto max-w-7xl px-6">
+        <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
+          <div>
+            <p className="text-[10px] tracking-[0.35em] uppercase text-gold mb-2">Recién llegados</p>
+            <h2 className="font-serif text-3xl md:text-4xl text-burgundy">Últimos productos llegados</h2>
+          </div>
+          <Link to="/catalogo" className="text-sm text-burgundy/80 hover:text-gold transition-colors border-b border-gold/40 pb-1">
+            Ver todo el catálogo
+          </Link>
+        </div>
+
+        {isLoading ? (
+          <div className="py-20 text-center flex flex-col items-center justify-center">
+            <Loader2 className="w-8 h-8 animate-spin text-gold mb-4" />
+          </div>
+        ) : (
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {latest.map((p) => (
+              <ProductCard key={p.id} product={p} />
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
+
     </>
   );
 }
