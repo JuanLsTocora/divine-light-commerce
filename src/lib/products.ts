@@ -1,3 +1,4 @@
+﻿import { API_URL } from '@/config';
 import { useQuery } from "@tanstack/react-query";
 
 export type Category = string;
@@ -22,7 +23,7 @@ export const formatCOP = (n: number) =>
 // Función para obtener productos desde el servidor local (XAMPP)
 export const fetchProducts = async (): Promise<Product[]> => {
   try {
-    const res = await fetch("http://localhost/PHP/Antigravity%20PRUEBA/GETSEMANI-SENA/getsemani/api_tienda.php?action=productos");
+    const res = await fetch(`${API_URL}?action=productos`);
     if (!res.ok) throw new Error("Error en la red");
     const json = await res.json();
     if (json.status !== "success") throw new Error(json.mensaje || "Error al obtener productos");
@@ -64,3 +65,33 @@ export const getProduct = (products: Product[], id: string) => products.find((p)
 // Obtener relacionados
 export const getRelated = (products: Product[], id: string, category: Category) =>
   products.filter((p) => String(p.id) !== String(id) && p.category === category).slice(0, 4);
+
+
+
+export interface Banner {
+  id: string;
+  image: string;
+  title: string;
+  description: string;
+}
+
+export const fetchBanners = async (): Promise<Banner[]> => {
+  try {
+    const res = await fetch(`?action=banners`);
+    if (!res.ok) throw new Error("Error en la red");
+    const json = await res.json();
+    if (json.status !== "success") throw new Error(json.mensaje || "Error al obtener banners");
+    return json.data;
+  } catch (error) {
+    console.error("Error fetching banners:", error);
+    return [];
+  }
+};
+
+export const useBanners = () => {
+  return useQuery({
+    queryKey: ["banners"],
+    queryFn: fetchBanners,
+    staleTime: 1000 * 60 * 5, // 5 minutos de cachÃ©
+  });
+};

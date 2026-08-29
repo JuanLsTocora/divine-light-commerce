@@ -1,3 +1,4 @@
+﻿import { API_URL } from '@/config';
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { Minus, Plus, Trash2, MessageCircle, Truck } from "lucide-react";
@@ -44,7 +45,7 @@ function Cart() {
       const lines = toOrderLines(detailed);
       const metodo_pago = String(form.get("metodo_pago") ?? "");
       
-      const res = await fetch("http://localhost/PHP/Antigravity%20PRUEBA/GETSEMANI-SENA/getsemani/api_tienda.php?action=crear_pedido", {
+      const res = await fetch(`${API_URL}?action=crear_pedido`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -217,3 +218,4 @@ function Cart() {
     </div>
   );
 }
+

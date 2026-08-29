@@ -1,4 +1,4 @@
-import { QueryClient } from "@tanstack/react-query";
+﻿import { QueryClient } from "@tanstack/react-query";
 import { createRouter } from "@tanstack/react-router";
 import { routeTree } from "./routeTree.gen";
 
@@ -11,8 +11,9 @@ export const getRouter = () => {
     scrollRestoration: true,
     defaultPreloadStaleTime: 0,
     // Base path necesaria cuando la app corre en una subcarpeta del hosting
-    basepath: "/test_getsemani",
+    basepath: "/prueba_getsemani",
   });
 
   return router;
 };
+

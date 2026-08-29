@@ -1,4 +1,4 @@
-// @lovable.dev/vite-tanstack-config already includes the following — do NOT add them manually
+﻿// @lovable.dev/vite-tanstack-config already includes the following — do NOT add them manually
 // or the app will break with duplicate plugins:
 //   - tanstackStart, viteReact, tailwindcss, tsConfigPaths, nitro (build-only using cloudflare as a default target),
 //     componentTagger (dev-only), VITE_* env injection, @ path alias, React/TanStack dedupe,
@@ -10,7 +10,7 @@ export default defineConfig({
   vite: {
     // Base path necesaria para que CSS/JS/imágenes carguen correctamente
     // desde la subcarpeta del hosting (ej: /test_getsemani/)
-    base: "/test_getsemani/",
+    base: "/prueba_getsemani/",
   },
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
@@ -18,3 +18,4 @@ export default defineConfig({
     server: { entry: "server" },
   },
 });
+

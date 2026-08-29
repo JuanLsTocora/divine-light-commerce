@@ -4,41 +4,68 @@ import { useEffect, useState } from "react";
 import hero from "@/assets/hero.jpg";
 import hero2 from "@/assets/hero-2.jpg";
 import hero3 from "@/assets/hero-3.jpg";
-import { useProducts } from "@/lib/products";
+import { useProducts, useBanners } from "@/lib/products";
 import { ProductCard } from "@/components/site/ProductCard";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Artículos Religiosos Getsemaní · Fe, Devoción y Espiritualidad" },
+      { title: "Artículos Religiosos Getsemaní – Fe, Devoción y Espiritualidad" },
       { name: "description", content: "Artículos religiosos seleccionados con esmero para acompañar cada oración y bendecir cada hogar." },
-      { property: "og:title", content: "Artículos Religiosos Getsemaní · Fe, Devoción y Espiritualidad" },
+      { property: "og:title", content: "Artículos Religiosos Getsemaní – Fe, Devoción y Espiritualidad" },
       { property: "og:description", content: "Artículos religiosos seleccionados con esmero para acompañar cada oración y bendecir cada hogar." },
     ],
   }),
   component: Home,
 });
 
-const slides = [
-  { src: hero, alt: "Rincón de oración con velas y rosarios" },
-  { src: hero2, alt: "Altar iluminado con luz dorada y artículos religiosos" },
-  { src: hero3, alt: "Cáliz dorado junto a una Biblia sobre terciopelo borgoña" },
+const defaultSlides = [
+  { 
+    src: hero, 
+    alt: "Rincón de oración con velas y rosarios", 
+    title: "Fe, Devoción y Espiritualidad", 
+    description: "Artículos religiosos seleccionados con esmero, para acompañar cada oración y bendecir cada hogar." 
+  },
+  { 
+    src: hero2, 
+    alt: "Altar iluminado con luz dorada y artículos religiosos", 
+    title: "Encuentra la Paz en tu Hogar", 
+    description: "Objetos sagrados para fortalecer tu fe en el día a día." 
+  },
+  { 
+    src: hero3, 
+    alt: "Cáliz dorado junto a una Biblia", 
+    title: "Tradición y Devoción Viva", 
+    description: "La mejor selección de imaginería y arte sacro para tu familia." 
+  },
 ];
 
 function Home() {
   const [i, setI] = useState(0);
-  const { data: products = [], isLoading } = useProducts();
+  const { data: bestSellersData = [], isLoading: isLoadingBest } = useProducts('vendidos');
+  const { data: latestData = [], isLoading: isLoadingLatest } = useProducts('nuevos');
+  const { data: banners = [], isLoading: isLoadingBanners } = useBanners();
+
+  const slides = banners.length > 0 
+    ? banners.map(b => ({
+        src: b.image,
+        alt: b.title || "Banner Getsemaní",
+        title: b.title || "Fe, Devoción y Espiritualidad",
+        description: b.description || "Artículos religiosos seleccionados con esmero."
+      }))
+    : defaultSlides;
 
   useEffect(() => {
+    if (slides.length <= 1) return;
     const t = setInterval(() => setI((p) => (p + 1) % slides.length), 6000);
     return () => clearInterval(t);
-  }, []);
+  }, [slides.length]);
 
   const go = (n: number) => setI((p) => (p + n + slides.length) % slides.length);
-  // Tomamos los 4 primeros productos como destacados
-  const bestSellers = products.slice(0, 4);
-  const latest = products.slice(-4).reverse();
 
+  const bestSellers = bestSellersData.slice(0, 4);
+  const latest = latestData.slice(0, 4);
+  const currentSlide = slides[i] || slides[0] || defaultSlides[0];
 
   return (
     <>
@@ -46,7 +73,7 @@ function Home() {
       <div className="absolute inset-0">
         {slides.map((s, idx) => (
           <img
-            key={s.src}
+            key={s.src + idx}
             src={s.src}
             alt={idx === i ? s.alt : ""}
             width={1920}
@@ -59,12 +86,11 @@ function Home() {
       </div>
 
       <div className="relative mx-auto max-w-7xl px-6 py-24 text-ivory">
-        <h1 className="font-serif text-5xl md:text-7xl leading-[1.05] max-w-2xl">
-          Fe, Devoción <br />
-          <span className="text-gold italic">y Espiritualidad</span>
+        <h1 className="font-serif text-5xl md:text-7xl leading-[1.05] max-w-2xl transition-all duration-500">
+          {currentSlide.title}
         </h1>
-        <p className="mt-6 max-w-lg text-ivory/85 text-lg leading-relaxed">
-          Artículos religiosos seleccionados con esmero, para acompañar cada oración y bendecir cada hogar.
+        <p className="mt-6 max-w-lg text-ivory/85 text-lg leading-relaxed transition-all duration-500">
+          {currentSlide.description}
         </p>
         <div className="mt-10 flex flex-wrap gap-4">
           <Link
@@ -76,32 +102,35 @@ function Home() {
         </div>
       </div>
 
-
-      <button
-        onClick={() => go(-1)}
-        aria-label="Anterior"
-        className="absolute left-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full border border-gold/50 text-ivory hover:bg-gold hover:text-burgundy transition flex items-center justify-center backdrop-blur"
-      >
-        <ChevronLeft className="w-5 h-5" />
-      </button>
-      <button
-        onClick={() => go(1)}
-        aria-label="Siguiente"
-        className="absolute right-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full border border-gold/50 text-ivory hover:bg-gold hover:text-burgundy transition flex items-center justify-center backdrop-blur"
-      >
-        <ChevronRight className="w-5 h-5" />
-      </button>
-
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-3">
-        {slides.map((s, idx) => (
+      {slides.length > 1 && (
+        <>
           <button
-            key={s.src}
-            onClick={() => setI(idx)}
-            aria-label={`Ir a la imagen ${idx + 1}`}
-            className={`h-2 rounded-full transition-all ${idx === i ? "w-8 bg-gradient-gold" : "w-2 bg-ivory/50 hover:bg-ivory"}`}
-          />
-        ))}
-      </div>
+            onClick={() => go(-1)}
+            aria-label="Anterior"
+            className="absolute left-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full border border-gold/50 text-ivory hover:bg-gold hover:text-burgundy transition flex items-center justify-center backdrop-blur"
+          >
+            <ChevronLeft className="w-5 h-5" />
+          </button>
+          <button
+            onClick={() => go(1)}
+            aria-label="Siguiente"
+            className="absolute right-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full border border-gold/50 text-ivory hover:bg-gold hover:text-burgundy transition flex items-center justify-center backdrop-blur"
+          >
+            <ChevronRight className="w-5 h-5" />
+          </button>
+
+          <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-3">
+            {slides.map((s, idx) => (
+              <button
+                key={s.src + idx}
+                onClick={() => setI(idx)}
+                aria-label={`Ir a la imagen ${idx + 1}`}
+                className={`h-2 rounded-full transition-all ${idx === i ? "w-8 bg-gradient-gold" : "w-2 bg-ivory/50 hover:bg-ivory"}`}
+              />
+            ))}
+          </div>
+        </>
+      )}
     </section>
 
     <section className="bg-parchment py-16">
@@ -116,7 +145,7 @@ function Home() {
           </Link>
         </div>
         
-        {isLoading ? (
+        {isLoadingBest ? (
           <div className="py-20 text-center flex flex-col items-center justify-center">
             <Loader2 className="w-8 h-8 animate-spin text-gold mb-4" />
           </div>
@@ -142,7 +171,7 @@ function Home() {
           </Link>
         </div>
 
-        {isLoading ? (
+        {isLoadingLatest ? (
           <div className="py-20 text-center flex flex-col items-center justify-center">
             <Loader2 className="w-8 h-8 animate-spin text-gold mb-4" />
           </div>
@@ -155,7 +184,6 @@ function Home() {
         )}
       </div>
     </section>
-
     </>
   );
 }

@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+﻿import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { useProducts, type Product } from "./products";
 
 interface CartItem { id: string; qty: number }
@@ -48,7 +48,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const detailed = items
     .map((i) => ({ product: products.find((p) => String(p.id) === String(i.id))!, qty: i.qty }))
     .filter((x) => x.product);
-  const count = items.reduce((a, b) => a + b.qty, 0);
+  const count = detailed.reduce((a, b) => a + b.qty, 0);
   const subtotal = detailed.reduce((a, b) => a + b.product.price * b.qty, 0);
 
   return <Ctx.Provider value={{ items, add, remove, setQty, clear, count, subtotal, detailed }}>{children}</Ctx.Provider>;
@@ -59,3 +59,4 @@ export function useCart() {
   if (!c) throw new Error("useCart must be used inside CartProvider");
   return c;
 }
+
