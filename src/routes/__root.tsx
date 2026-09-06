@@ -13,6 +13,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Navbar } from "../components/site/Navbar";
 import { Footer } from "../components/site/Footer";
+import { WhatsAppFloat } from "../components/site/WhatsAppFloat";
 import { CartProvider } from "../lib/cart";
 
 function NotFoundComponent() {
@@ -102,6 +103,7 @@ function RootComponent() {
           <Navbar />
           <main className="flex-1"><Outlet /></main>
           <Footer />
+          <WhatsAppFloat />
         </div>
       </CartProvider>
     </QueryClientProvider>

@@ -5,7 +5,7 @@ export const WHATSAPP_DISPLAY = "+57 315 733 5368";
 export const STORE_NAME = "Artículos Religiosos Getsemaní";
 
 export const whatsappUrl = (text: string) =>
-  `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(text)}`;
+  `https://api.whatsapp.com/send?phone=${WHATSAPP_PHONE}&text=${encodeURIComponent(text)}`;
 
 export const openWhatsApp = (text: string) => {
   window.open(whatsappUrl(text), "_blank", "noopener,noreferrer");
@@ -16,14 +16,29 @@ export const defaultMessage = () =>
 
 export const productMessage = (product: Product, qty: number, url?: string) => {
   const lines = [
-    `Hola, quisiera información sobre este artículo de ${STORE_NAME}:`,
-    "",
-    `• ${product.name}`,
-    `• Cantidad: ${qty}`,
-    `• Precio: ${formatCOP(product.price)}`,
-    `• Total: ${formatCOP(product.price * qty)}`,
+    `*${STORE_NAME}*`,
+    `_Atención al Cliente & Pedidos_`,
+    ``,
+    `¡Hola! Quisiera consultar la disponibilidad de este producto:`,
+    `────────────────────`,
+    `• *Producto:* ${product.name}`,
   ];
-  if (url) lines.push("", url);
+
+  if (product.material && product.material.trim() !== "" && product.material.toLowerCase() !== "general") {
+    lines.push(`• *Material:* ${product.material}`);
+  }
+
+  lines.push(
+    `• *Cantidad:* ${qty} ${qty === 1 ? "unidad" : "unidades"}`,
+    `• *Precio:* ${formatCOP(product.price)}`,
+    `────────────────────`
+  );
+
+  if (url) {
+    lines.push(``, `• *Ver en catálogo:*`, url);
+  }
+
+  lines.push(``, `¿Me podrían confirmar si tienen disponibilidad para entrega o envío? ¡Muchas gracias!`);
   return lines.join("\n");
 };
 
@@ -32,13 +47,19 @@ export const cartMessage = (
   opts: { subtotal: number; shippingName: string; shippingCost: number; total: number },
 ) => {
   const lines = [
-    `Hola, quiero hacer este pedido en ${STORE_NAME}:`,
-    "",
-    ...items.map((i) => `• ${i.qty} × ${i.product.name} — ${formatCOP(i.product.price * i.qty)}`),
-    "",
-    `Subtotal: ${formatCOP(opts.subtotal)}`,
-    `Envío (${opts.shippingName}): ${opts.shippingCost === 0 ? "Gratis" : formatCOP(opts.shippingCost)}`,
-    `Total: ${formatCOP(opts.total)}`,
+    `*${STORE_NAME}*`,
+    `_Pedido desde la Tienda Web_`,
+    ``,
+    `¡Hola! Deseo realizar el siguiente pedido:`,
+    `────────────────────`,
+    ...items.map((i) => `• ${i.qty} × *${i.product.name}* (${formatCOP(i.product.price * i.qty)})`),
+    `────────────────────`,
+    `• *Subtotal:* ${formatCOP(opts.subtotal)}`,
+    `• *Envío (${opts.shippingName}):* ${opts.shippingCost === 0 ? "Gratis" : formatCOP(opts.shippingCost)}`,
+    `• *Total:* ${formatCOP(opts.total)}`,
+    `────────────────────`,
+    ``,
+    `¿Me confirman las instrucciones para realizar el pago? ¡Muchas gracias!`,
   ];
   return lines.join("\n");
 };

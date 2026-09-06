@@ -19,7 +19,7 @@ export const Route = createFileRoute("/producto/$id")({
   head: ({ loaderData }) => ({
     meta: loaderData
       ? [
-          { title: `${loaderData.product.name} · Artículos Religiosos Getsemaní` },
+          { title: `${loaderData.product.name} – Artículos Religiosos Getsemaní` },
           { name: "description", content: loaderData.product.shortDescription },
           { property: "og:title", content: loaderData.product.name },
           { property: "og:description", content: loaderData.product.shortDescription },
@@ -42,43 +42,68 @@ function ProductPage() {
   const { add } = useCart();
   const [qty, setQty] = useState(1);
 
+  // Lista de imágenes reales disponibles
+  const gallery = product.images && product.images.length > 0 ? product.images : [product.image];
+  const [activeImage, setActiveImage] = useState<string>(gallery[0] || product.image);
+
   return (
     <div>
       <div className="mx-auto max-w-7xl px-6 py-12">
         <nav className="text-xs text-muted-foreground mb-8 tracking-wide">
-          <Link to="/" className="hover:text-gold">Inicio</Link> ·{" "}
-          <Link to="/catalogo" className="hover:text-gold">Catálogo</Link> ·{" "}
+          <Link to="/" className="hover:text-gold">Inicio</Link> /{" "}
+          <Link to="/catalogo" className="hover:text-gold">Catálogo</Link> /{" "}
           <span className="text-burgundy">{product.name}</span>
         </nav>
 
         <div className="grid lg:grid-cols-2 gap-12">
+          {/* Sección de Imágenes y Galería */}
           <div className="space-y-4">
-            <div className="aspect-square rounded-lg overflow-hidden bg-card shadow-warm border border-border">
-              <img src={product.image} alt={product.name} width={800} height={800} className="w-full h-full object-cover" />
+            <div className="aspect-square rounded-lg overflow-hidden bg-card shadow-warm border border-border flex items-center justify-center">
+              <img
+                src={activeImage || product.image}
+                alt={product.name}
+                width={800}
+                height={800}
+                className="w-full h-full object-cover transition-all duration-300"
+              />
             </div>
-            <div className="grid grid-cols-4 gap-3">
-              {[product.image, product.image, product.image, product.image].map((src, i) => (
-                <button key={i} className="aspect-square rounded-md overflow-hidden border border-border hover:border-gold transition">
-                  <img src={src} alt="" loading="lazy" className="w-full h-full object-cover" />
-                </button>
-              ))}
-            </div>
+
+            {/* Solo se muestran miniaturas si hay 2 o más fotos reales */}
+            {gallery.length > 1 && (
+              <div className="flex flex-wrap gap-3">
+                {gallery.map((src, i) => (
+                  <button
+                    key={i}
+                    onClick={() => setActiveImage(src)}
+                    className={`w-20 h-20 rounded-md overflow-hidden border transition shadow-sm ${
+                      activeImage === src
+                        ? "border-gold ring-2 ring-gold/50 scale-105"
+                        : "border-border hover:border-gold opacity-75 hover:opacity-100"
+                    }`}
+                  >
+                    <img src={src} alt="" loading="lazy" className="w-full h-full object-cover" />
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
+          {/* Información del Producto */}
           <div>
-            <p className="text-gold tracking-[0.3em] text-xs uppercase mb-3">{product.material}</p>
+            <p className="text-gold tracking-[0.3em] text-xs uppercase mb-3">{product.categoryName || "Catálogo General"}</p>
             <h1 className="font-serif text-4xl md:text-5xl text-burgundy leading-tight">{product.name}</h1>
             <div className="mt-6 font-serif text-3xl text-burgundy">{formatCOP(product.price)}</div>
             <p className="mt-6 text-muted-foreground leading-relaxed">{product.description}</p>
 
+            {/* Ficha técnica limpia (sin Origen) */}
             <dl className="mt-8 grid grid-cols-2 gap-4 text-sm">
               <div className="border-l-2 border-gold pl-3">
                 <dt className="text-xs uppercase tracking-widest text-gold">Material</dt>
-                <dd className="text-burgundy font-medium">{product.material}</dd>
+                <dd className="text-burgundy font-medium">{product.material || "General"}</dd>
               </div>
               <div className="border-l-2 border-gold pl-3">
-                <dt className="text-xs uppercase tracking-widest text-gold">Origen</dt>
-                <dd className="text-burgundy font-medium">Taller artesanal</dd>
+                <dt className="text-xs uppercase tracking-widest text-gold">Disponibilidad</dt>
+                <dd className="text-burgundy font-medium">{product.stock > 0 ? `${product.stock} disponibles` : "Agotado"}</dd>
               </div>
             </dl>
 
@@ -90,9 +115,10 @@ function ProductPage() {
               </div>
               <button
                 onClick={() => add(product.id, qty)}
-                className="flex-1 h-12 rounded-full bg-burgundy text-ivory hover:bg-gradient-gold hover:text-burgundy transition-all font-medium tracking-wide flex items-center justify-center gap-2 shadow-warm"
+                disabled={product.stock <= 0}
+                className="flex-1 h-12 rounded-full bg-burgundy text-ivory hover:bg-gradient-gold hover:text-burgundy transition-all font-medium tracking-wide flex items-center justify-center gap-2 shadow-warm disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                <ShoppingBag className="w-4 h-4" /> Añadir al carrito
+                <ShoppingBag className="w-4 h-4" /> {product.stock > 0 ? "Añadir al carrito" : "Agotado"}
               </button>
             </div>
 
@@ -100,7 +126,7 @@ function ProductPage() {
               type="button"
               onClick={() =>
                 openWhatsApp(
-                  productMessage(product, qty, typeof window !== "undefined" ? window.location.href : undefined),
+                  productMessage(product, qty, typeof window !== "undefined" ? `${window.location.origin}${window.location.pathname}` : undefined),
                 )
               }
               className="mt-4 w-full h-12 rounded-full bg-gradient-gold text-burgundy font-medium tracking-wide flex items-center justify-center gap-2 shadow-warm hover:scale-[1.02] transition-transform"

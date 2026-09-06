@@ -24,19 +24,25 @@ const defaultSlides = [
     src: hero, 
     alt: "Rincón de oración con velas y rosarios", 
     title: "Fe, Devoción y Espiritualidad", 
-    description: "Artículos religiosos seleccionados con esmero, para acompañar cada oración y bendecir cada hogar." 
+    description: "Artículos religiosos seleccionados con esmero, para acompañar cada oración y bendecir cada hogar.",
+    show_overlay: true,
+    show_button: true
   },
   { 
     src: hero2, 
     alt: "Altar iluminado con luz dorada y artículos religiosos", 
     title: "Encuentra la Paz en tu Hogar", 
-    description: "Objetos sagrados para fortalecer tu fe en el día a día." 
+    description: "Objetos sagrados para fortalecer tu fe en el día a día.",
+    show_overlay: true,
+    show_button: true
   },
   { 
     src: hero3, 
     alt: "Cáliz dorado junto a una Biblia", 
     title: "Tradición y Devoción Viva", 
-    description: "La mejor selección de imaginería y arte sacro para tu familia." 
+    description: "La mejor selección de imaginería y arte sacro para tu familia.",
+    show_overlay: true,
+    show_button: true
   },
 ];
 
@@ -50,8 +56,10 @@ function Home() {
     ? banners.map(b => ({
         src: b.image,
         alt: b.title || "Banner Getsemaní",
-        title: b.title || "Fe, Devoción y Espiritualidad",
-        description: b.description || "Artículos religiosos seleccionados con esmero."
+        title: b.title || "",
+        description: b.description || "",
+        show_overlay: !!b.show_overlay,
+        show_button: b.show_button !== false
       }))
     : defaultSlides;
 
@@ -67,9 +75,12 @@ function Home() {
   const latest = latestData.slice(0, 4);
   const currentSlide = slides[i] || slides[0] || defaultSlides[0];
 
+  const hasText = !!(currentSlide.title || currentSlide.description);
+
   return (
     <>
-    <section className="relative min-h-[88vh] flex items-center overflow-hidden">
+    <section className="relative min-h-[85vh] flex flex-col justify-between overflow-hidden">
+      {/* Fondo de imágenes */}
       <div className="absolute inset-0">
         {slides.map((s, idx) => (
           <img
@@ -82,57 +93,77 @@ function Home() {
             className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${idx === i ? "opacity-100" : "opacity-0"}`}
           />
         ))}
-        <div className="absolute inset-0 bg-gradient-to-r from-[oklch(0.18_0.06_25/0.85)] via-[oklch(0.22_0.07_25/0.6)] to-transparent" />
+        {/* Desvanecido / Sombra condicional */}
+        {currentSlide.show_overlay && (
+          <div className="absolute inset-0 bg-gradient-to-r from-[oklch(0.18_0.06_25/0.85)] via-[oklch(0.22_0.07_25/0.6)] to-transparent" />
+        )}
       </div>
 
-      <div className="relative mx-auto max-w-7xl px-6 py-24 text-ivory">
-        <h1 className="font-serif text-5xl md:text-7xl leading-[1.05] max-w-2xl transition-all duration-500">
-          {currentSlide.title}
-        </h1>
-        <p className="mt-6 max-w-lg text-ivory/85 text-lg leading-relaxed transition-all duration-500">
-          {currentSlide.description}
-        </p>
-        <div className="mt-10 flex flex-wrap gap-4">
+      {/* Contenido de texto superior/centro (solo si tiene título o descripción) */}
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-6 pt-24 pb-8 text-ivory flex-1 flex flex-col justify-center">
+        {hasText && (
+          <div className="max-w-2xl bg-black/25 backdrop-blur-xs p-6 md:p-8 rounded-2xl border border-white/10 shadow-2xl transition-all duration-500">
+            {currentSlide.title && (
+              <h1 className="font-serif text-4xl md:text-6xl leading-[1.08] text-ivory drop-shadow-md">
+                {currentSlide.title}
+              </h1>
+            )}
+            {currentSlide.description && (
+              <p className="mt-4 max-w-lg text-ivory/90 text-base md:text-lg leading-relaxed drop-shadow">
+                {currentSlide.description}
+              </p>
+            )}
+          </div>
+        )}
+      </div>
+
+      {/* Botón Ver Catálogo abajo en el medio y puntos de paginación */}
+      <div className="relative z-10 w-full pb-8 pt-4 flex flex-col items-center justify-center gap-4">
+        {currentSlide.show_button !== false && (
           <Link
             to="/catalogo"
-            className="px-8 py-4 rounded-full bg-gradient-gold text-burgundy font-medium tracking-wide hover:scale-105 transition-transform shadow-warm"
+            className="px-8 py-3.5 rounded-full bg-gradient-gold text-burgundy font-medium tracking-wide hover:scale-105 transition-all shadow-xl hover:shadow-gold/30 flex items-center justify-center text-sm md:text-base border border-gold/40"
           >
             Ver Catálogo
           </Link>
-        </div>
+        )}
+
+        {slides.length > 1 && (
+          <div className="flex gap-2.5 pt-1">
+            {slides.map((s, idx) => (
+              <button
+                key={s.src + idx}
+                onClick={() => setI(idx)}
+                aria-label={`Ir a la imagen ${idx + 1}`}
+                className={`h-2.5 rounded-full transition-all ${idx === i ? "w-8 bg-gradient-gold shadow" : "w-2.5 bg-ivory/60 hover:bg-ivory"}`}
+              />
+            ))}
+          </div>
+        )}
       </div>
 
+      {/* Flechas laterales de navegación */}
       {slides.length > 1 && (
         <>
           <button
             onClick={() => go(-1)}
             aria-label="Anterior"
-            className="absolute left-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full border border-gold/50 text-ivory hover:bg-gold hover:text-burgundy transition flex items-center justify-center backdrop-blur"
+            className="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full border border-gold/50 text-ivory hover:bg-gold hover:text-burgundy transition flex items-center justify-center backdrop-blur bg-black/20"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
           <button
             onClick={() => go(1)}
             aria-label="Siguiente"
-            className="absolute right-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full border border-gold/50 text-ivory hover:bg-gold hover:text-burgundy transition flex items-center justify-center backdrop-blur"
+            className="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full border border-gold/50 text-ivory hover:bg-gold hover:text-burgundy transition flex items-center justify-center backdrop-blur bg-black/20"
           >
             <ChevronRight className="w-5 h-5" />
           </button>
-
-          <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-3">
-            {slides.map((s, idx) => (
-              <button
-                key={s.src + idx}
-                onClick={() => setI(idx)}
-                aria-label={`Ir a la imagen ${idx + 1}`}
-                className={`h-2 rounded-full transition-all ${idx === i ? "w-8 bg-gradient-gold" : "w-2 bg-ivory/50 hover:bg-ivory"}`}
-              />
-            ))}
-          </div>
         </>
       )}
     </section>
 
+    {/* Sección Lo Más Vendido */}
     <section className="bg-parchment py-16">
       <div className="mx-auto max-w-7xl px-6">
         <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
@@ -159,6 +190,7 @@ function Home() {
       </div>
     </section>
 
+    {/* Sección Últimos Productos Llegados */}
     <section className="bg-cream py-16">
       <div className="mx-auto max-w-7xl px-6">
         <div className="flex flex-wrap items-end justify-between gap-4 mb-10">

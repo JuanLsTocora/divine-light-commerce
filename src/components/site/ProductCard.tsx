@@ -9,7 +9,7 @@ export function ProductCard({ product }: { product: Product }) {
     <div className="group relative bg-card rounded-lg overflow-hidden shadow-card-warm border border-border/60 hover:border-gold transition-all duration-500 hover:shadow-warm hover:-translate-y-1">
       <Link
         to="/producto/$id"
-        params={{ id: product.id }}
+        params={{ id: product.slug || product.id }}
         className="block aspect-square overflow-hidden bg-[var(--cream)]"
       >
         <img
@@ -23,7 +23,7 @@ export function ProductCard({ product }: { product: Product }) {
       </Link>
       <div className="p-5">
         <p className="text-[10px] tracking-[0.2em] uppercase text-gold mb-1">{product.material}</p>
-        <Link to="/producto/$id" params={{ id: product.id }}>
+        <Link to="/producto/$id" params={{ id: product.slug || product.id }}>
           <h3 className="font-serif text-lg text-burgundy leading-snug line-clamp-2 hover:text-gold transition-colors">
             {product.name}
           </h3>
