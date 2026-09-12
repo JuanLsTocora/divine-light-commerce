@@ -44,13 +44,24 @@ function Cart() {
       const form = new FormData(e.currentTarget);
       const lines = toOrderLines(detailed);
       const metodo_pago = String(form.get("metodo_pago") ?? "");
+      const nombre = String(form.get("nombre") ?? "");
+      const correo = String(form.get("correo") ?? "");
+      const direccion = form.get("direccion") ? String(form.get("direccion")) : undefined;
       
       const res = await fetch(`${API_URL}?action=crear_pedido`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           total,
-          metodo_pago: `Pedido Web - ${metodo_pago}`,
+          subtotal,
+          metodo_pago,
+          cliente: {
+            nombre,
+            correo,
+            direccion: direccion || "",
+            envio_nombre: option.name,
+            envio_costo: envio,
+          },
           lines: lines.map(l => ({ productId: l.id, qty: l.qty, price: l.price }))
         })
       });
@@ -60,12 +71,14 @@ function Cart() {
         throw new Error(data.mensaje || "Error al procesar pedido");
       }
 
+      const orderNumber = data.numero_venta || makeOrderNumber();
+
       const order: Order = {
-        number: makeOrderNumber(),
+        number: orderNumber,
         date: new Date().toISOString(),
-        name: String(form.get("nombre") ?? ""),
-        email: String(form.get("correo") ?? ""),
-        address: form.get("direccion") ? String(form.get("direccion")) : undefined,
+        name: nombre,
+        email: correo,
+        address: direccion,
         shippingName: option.name,
         shippingCost: envio,
         subtotal,
@@ -79,7 +92,7 @@ function Cart() {
         shippingName: option.name,
         shippingCost: envio,
         total,
-      }) + `\n\n💵 *Método de pago:* ${metodo_pago}`;
+      }) + `\n\n💵 *Método de pago:* ${metodo_pago}\n🔖 *Número de pedido:* ${orderNumber}`;
       openWhatsApp(msg);
       
       clear();
