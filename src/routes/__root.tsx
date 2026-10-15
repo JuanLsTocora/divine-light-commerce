@@ -4,8 +4,10 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
+  ScrollRestoration,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
@@ -15,6 +17,7 @@ import { Navbar } from "../components/site/Navbar";
 import { Footer } from "../components/site/Footer";
 import { WhatsAppFloat } from "../components/site/WhatsAppFloat";
 import { CartProvider } from "../lib/cart";
+import { Toaster } from "@/components/ui/sonner";
 
 function NotFoundComponent() {
   return (
@@ -96,12 +99,15 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const routerState = useRouterState();
+  const currentPath = routerState.location.pathname;
   return (
     <QueryClientProvider client={queryClient}>
       <CartProvider>
+        <ScrollRestoration />
         <div className="min-h-screen flex flex-col">
           <Navbar />
-          <main className="flex-1"><Outlet /></main>
+          <main key={currentPath} className="flex-1 animate-page-enter"><Outlet /></main>
           <Footer />
           <WhatsAppFloat />
         </div>

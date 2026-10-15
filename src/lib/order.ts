@@ -19,6 +19,7 @@ export interface Order {
   shippingCost: number;
   subtotal: number;
   total: number;
+  paymentMethod?: string;
   lines: OrderLine[];
 }
 

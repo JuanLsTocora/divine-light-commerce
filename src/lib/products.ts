@@ -1,4 +1,4 @@
-import { API_URL } from '@/config';
+﻿import { API_URL } from '@/config';
 import { useQuery } from "@tanstack/react-query";
 
 export type Category = string;
@@ -12,6 +12,8 @@ export interface Product {
   categoryName: string;
   material: string;
   image: string;
+  imagen_frontal?: string;
+  imagen_trasera?: string | null;
   images: string[];
   shortDescription: string;
   description: string;

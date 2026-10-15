@@ -1,4 +1,4 @@
-import { formatCOP, type Product } from "./products";
+﻿import { formatCOP, type Product } from "./products";
 
 export const WHATSAPP_PHONE = "573157335368";
 export const WHATSAPP_DISPLAY = "+57 315 733 5368";
@@ -20,7 +20,7 @@ export const productMessage = (product: Product, qty: number, url?: string) => {
     `_Atención al Cliente & Pedidos_`,
     ``,
     `¡Hola! Quisiera consultar la disponibilidad de este producto:`,
-    `────────────────────`,
+    `════════════════════════════════`,
     `• *Producto:* ${product.name}`,
   ];
 
@@ -31,7 +31,7 @@ export const productMessage = (product: Product, qty: number, url?: string) => {
   lines.push(
     `• *Cantidad:* ${qty} ${qty === 1 ? "unidad" : "unidades"}`,
     `• *Precio:* ${formatCOP(product.price)}`,
-    `────────────────────`
+    `════════════════════════════════`
   );
 
   if (url) {
@@ -51,13 +51,13 @@ export const cartMessage = (
     `_Pedido desde la Tienda Web_`,
     ``,
     `¡Hola! Deseo realizar el siguiente pedido:`,
-    `────────────────────`,
-    ...items.map((i) => `• ${i.qty} × *${i.product.name}* (${formatCOP(i.product.price * i.qty)})`),
-    `────────────────────`,
+    `════════════════════════════════`,
+    ...items.map((i) => `• ${i.qty} x *${i.product.name}* (${formatCOP(i.product.price * i.qty)})`),
+    `════════════════════════════════`,
     `• *Subtotal:* ${formatCOP(opts.subtotal)}`,
     `• *Envío (${opts.shippingName}):* ${opts.shippingCost === 0 ? "Gratis" : formatCOP(opts.shippingCost)}`,
     `• *Total:* ${formatCOP(opts.total)}`,
-    `────────────────────`,
+    `════════════════════════════════`,
     ``,
     `¿Me confirman las instrucciones para realizar el pago? ¡Muchas gracias!`,
   ];

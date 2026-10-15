@@ -1,11 +1,20 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ChevronLeft, ChevronRight, Loader2 } from "lucide-react";
+import { 
+  ChevronLeft, 
+  ChevronRight, 
+  Loader2, 
+  ArrowRight
+} from "lucide-react";
 import { useEffect, useState } from "react";
 import hero from "@/assets/hero.jpg";
 import hero2 from "@/assets/hero-2.jpg";
 import hero3 from "@/assets/hero-3.jpg";
 import { useProducts, useBanners } from "@/lib/products";
 import { ProductCard } from "@/components/site/ProductCard";
+import { PromocionesMultimedia } from "@/components/site/PromocionesMultimedia";
+import { SobreNosotros } from "@/components/site/SobreNosotros";
+import { PreguntasFrecuentes } from "@/components/site/PreguntasFrecuentes";
+import { RevealOnScroll } from "@/components/site/RevealOnScroll";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -48,6 +57,7 @@ const defaultSlides = [
 
 function Home() {
   const [i, setI] = useState(0);
+
   const { data: bestSellersData = [], isLoading: isLoadingBest } = useProducts('vendidos');
   const { data: latestData = [], isLoading: isLoadingLatest } = useProducts('nuevos');
   const { data: banners = [], isLoading: isLoadingBanners } = useBanners();
@@ -55,7 +65,7 @@ function Home() {
   const slides = banners.length > 0 
     ? banners.map(b => ({
         src: b.image,
-        alt: b.title || "Banner Getsemaní",
+        alt: b.title || "Banner Artículos Religiosos Getsemaní",
         title: b.title || "",
         description: b.description || "",
         show_overlay: !!b.show_overlay,
@@ -63,6 +73,7 @@ function Home() {
       }))
     : defaultSlides;
 
+  // Rotación automática del carrusel cada 6 segundos
   useEffect(() => {
     if (slides.length <= 1) return;
     const t = setInterval(() => setI((p) => (p + 1) % slides.length), 6000);
@@ -79,8 +90,13 @@ function Home() {
 
   return (
     <>
-    <section className="relative min-h-[85vh] flex flex-col justify-between overflow-hidden">
-      {/* Fondo de imágenes */}
+    {/* ========================================================
+        CARRUSEL PANORÁMICO LIMPIO (Sin cápsula ni cinta inferior)
+       ======================================================== */}
+    <section 
+      className="relative w-full h-[360px] sm:h-[440px] md:h-[480px] lg:h-[520px] xl:h-[560px] overflow-hidden bg-black select-none group"
+    >
+      {/* Fondo con transición suave de imágenes panorámicas */}
       <div className="absolute inset-0">
         {slides.map((s, idx) => (
           <img
@@ -88,87 +104,79 @@ function Home() {
             src={s.src}
             alt={idx === i ? s.alt : ""}
             width={1920}
-            height={1088}
-            loading={idx === 0 ? undefined : "lazy"}
-            className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${idx === i ? "opacity-100" : "opacity-0"}`}
+            height={700}
+            loading={idx === 0 ? "eager" : "lazy"}
+            className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-1000 ease-in-out ${
+              idx === i ? "opacity-100 scale-100" : "opacity-0 scale-105 pointer-events-none"
+            }`}
           />
         ))}
-        {/* Desvanecido / Sombra condicional */}
+
+        {/* Desvanecido sutil solo si el banner tiene texto overlay configurado */}
         {currentSlide.show_overlay && (
-          <div className="absolute inset-0 bg-gradient-to-r from-[oklch(0.18_0.06_25/0.85)] via-[oklch(0.22_0.07_25/0.6)] to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/40 to-transparent" />
         )}
       </div>
 
-      {/* Contenido de texto superior/centro (solo si tiene título o descripción) */}
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-6 pt-24 pb-8 text-ivory flex-1 flex flex-col justify-center">
-        {hasText && (
-          <div className="max-w-2xl bg-black/25 backdrop-blur-xs p-6 md:p-8 rounded-2xl border border-white/10 shadow-2xl transition-all duration-500">
+      {/* Contenido de texto superior/centro (solo si el banner tiene título o descripción en BD) */}
+      {hasText && (
+        <div className="relative z-10 mx-auto w-full max-w-7xl h-full px-6 flex items-center">
+          <div className="max-w-xl bg-black/35 backdrop-blur-sm p-6 md:p-8 rounded-2xl border border-white/15 shadow-2xl transition-all duration-500">
             {currentSlide.title && (
-              <h1 className="font-serif text-4xl md:text-6xl leading-[1.08] text-ivory drop-shadow-md">
+              <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl leading-tight text-ivory drop-shadow-md">
                 {currentSlide.title}
               </h1>
             )}
             {currentSlide.description && (
-              <p className="mt-4 max-w-lg text-ivory/90 text-base md:text-lg leading-relaxed drop-shadow">
+              <p className="mt-3 max-w-md text-ivory/90 text-sm md:text-base leading-relaxed drop-shadow">
                 {currentSlide.description}
               </p>
             )}
+            {currentSlide.show_button !== false && (
+              <div className="mt-6">
+                <Link
+                  to="/catalogo"
+                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-gradient-gold text-burgundy font-semibold text-sm shadow-warm hover:scale-105 transition-transform"
+                >
+                  <span>Explorar Catálogo</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
+            )}
           </div>
-        )}
-      </div>
+        </div>
+      )}
 
-      {/* Botón Ver Catálogo abajo en el medio y puntos de paginación */}
-      <div className="relative z-10 w-full pb-8 pt-4 flex flex-col items-center justify-center gap-4">
-        {currentSlide.show_button !== false && (
-          <Link
-            to="/catalogo"
-            className="px-8 py-3.5 rounded-full bg-gradient-gold text-burgundy font-medium tracking-wide hover:scale-105 transition-all shadow-xl hover:shadow-gold/30 flex items-center justify-center text-sm md:text-base border border-gold/40"
-          >
-            Ver Catálogo
-          </Link>
-        )}
-
-        {slides.length > 1 && (
-          <div className="flex gap-2.5 pt-1">
-            {slides.map((s, idx) => (
-              <button
-                key={s.src + idx}
-                onClick={() => setI(idx)}
-                aria-label={`Ir a la imagen ${idx + 1}`}
-                className={`h-2.5 rounded-full transition-all ${idx === i ? "w-8 bg-gradient-gold shadow" : "w-2.5 bg-ivory/60 hover:bg-ivory"}`}
-              />
-            ))}
-          </div>
-        )}
-      </div>
-
-      {/* Flechas laterales de navegación */}
+      {/* Flechas laterales flotantes de navegación */}
       {slides.length > 1 && (
         <>
           <button
             onClick={() => go(-1)}
             aria-label="Anterior"
-            className="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full border border-gold/50 text-ivory hover:bg-gold hover:text-burgundy transition flex items-center justify-center backdrop-blur bg-black/20"
+            className="flex absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-gold/40 text-ivory hover:bg-gold hover:text-burgundy transition items-center justify-center backdrop-blur-md bg-black/30 opacity-70 group-hover:opacity-100 hover:scale-110 shadow-lg cursor-pointer"
           >
-            <ChevronLeft className="w-5 h-5" />
+            <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
           </button>
           <button
             onClick={() => go(1)}
             aria-label="Siguiente"
-            className="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full border border-gold/50 text-ivory hover:bg-gold hover:text-burgundy transition flex items-center justify-center backdrop-blur bg-black/20"
+            className="flex absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-gold/40 text-ivory hover:bg-gold hover:text-burgundy transition items-center justify-center backdrop-blur-md bg-black/30 opacity-70 group-hover:opacity-100 hover:scale-110 shadow-lg cursor-pointer"
           >
-            <ChevronRight className="w-5 h-5" />
+            <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
           </button>
         </>
       )}
     </section>
 
-    {/* Sección Lo Más Vendido */}
+    {/* ========================================================
+        SECCIÓN: LO MÁS VENDIDO
+       ======================================================== */}
     <section className="bg-parchment py-16">
       <div className="mx-auto max-w-7xl px-6">
+        <RevealOnScroll direction="up">
         <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
           <div>
-            <p className="text-[10px] tracking-[0.35em] uppercase text-gold mb-2">Los favoritos</p>
+            <p className="text-[10px] tracking-[0.35em] uppercase text-gold mb-2">Los favoritos de devoción</p>
             <h2 className="font-serif text-3xl md:text-4xl text-burgundy">Lo más vendido</h2>
           </div>
           <Link to="/catalogo" className="text-sm text-burgundy/80 hover:text-gold transition-colors border-b border-gold/40 pb-1">
@@ -187,15 +195,19 @@ function Home() {
             ))}
           </div>
         )}
+        </RevealOnScroll>
       </div>
     </section>
 
-    {/* Sección Últimos Productos Llegados */}
+    {/* ========================================================
+        SECCIÓN: ÚLTIMOS PRODUCTOS LLEGADOS
+       ======================================================== */}
     <section className="bg-cream py-16">
       <div className="mx-auto max-w-7xl px-6">
+        <RevealOnScroll direction="up">
         <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
           <div>
-            <p className="text-[10px] tracking-[0.35em] uppercase text-gold mb-2">Recién llegados</p>
+            <p className="text-[10px] tracking-[0.35em] uppercase text-gold mb-2">Recién llegados a tienda</p>
             <h2 className="font-serif text-3xl md:text-4xl text-burgundy">Últimos productos llegados</h2>
           </div>
           <Link to="/catalogo" className="text-sm text-burgundy/80 hover:text-gold transition-colors border-b border-gold/40 pb-1">
@@ -214,8 +226,17 @@ function Home() {
             ))}
           </div>
         )}
+        </RevealOnScroll>
       </div>
     </section>
+    
+    <PromocionesMultimedia />
+    
+    <SobreNosotros />
+
+    <RevealOnScroll direction="up">
+      <PreguntasFrecuentes />
+    </RevealOnScroll>
     </>
   );
 }

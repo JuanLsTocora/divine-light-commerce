@@ -1,14 +1,14 @@
-import { POS_LOGIN_PROCESS } from "@/config";
+﻿import { getPosLoginProcessUrl, getPosUrl, POS_LOGIN_PROCESS } from "@/config";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Lock } from "lucide-react";
+import { Lock, ExternalLink, ShieldCheck } from "lucide-react";
 import { Ornament } from "@/components/site/Ornament";
 import { BackHome } from "@/components/site/BackHome";
 
 export const Route = createFileRoute("/admin")({
   head: () => ({
     meta: [
-      { title: "Acceso Administrador – Artículos Religiosos Getsemaní" },
+      { title: "Acceso Administrador — Artículos Religiosos Getsemaní" },
       { name: "description", content: "Inicio de sesión para el equipo administrador de la tienda Getsemaní." },
       { name: "robots", content: "noindex" },
     ],
@@ -18,6 +18,9 @@ export const Route = createFileRoute("/admin")({
 
 function Admin() {
   const [hasError, setHasError] = useState(false);
+  const [actionUrl, setActionUrl] = useState<string>(POS_LOGIN_PROCESS);
+  const [posUrl, setPosUrl] = useState<string>(getPosUrl());
+  const [returnUrl, setReturnUrl] = useState<string>("");
 
   useEffect(() => {
     // Si viene con parámetro ?error=1 desde el backend de login
@@ -25,6 +28,9 @@ function Admin() {
     if (params.get("error") === "1") {
       setHasError(true);
     }
+    setActionUrl(getPosLoginProcessUrl());
+    setPosUrl(getPosUrl());
+    setReturnUrl(window.location.href);
   }, []);
 
   return (
@@ -43,11 +49,12 @@ function Admin() {
       </div>
 
       <form
-        action={POS_LOGIN_PROCESS}
+        action={actionUrl}
         method="POST"
         className="mt-10 rounded-lg border border-gold/40 bg-gradient-warm p-8 shadow-warm space-y-4"
       >
         <input type="hidden" name="origen" value="web" />
+        <input type="hidden" name="return_url" value={returnUrl} />
 
         <div>
           <label className="block text-xs font-medium text-burgundy mb-1">Usuario</label>
@@ -81,17 +88,34 @@ function Admin() {
 
         <button
           type="submit"
-          className="w-full h-12 rounded-full bg-burgundy text-ivory hover:bg-gradient-gold hover:text-burgundy transition font-medium tracking-wide shadow-sm"
+          className="w-full h-12 rounded-full bg-burgundy text-ivory hover:bg-gradient-gold hover:text-burgundy transition font-medium tracking-wide shadow-sm cursor-pointer"
         >
           Iniciar sesión en POS
         </button>
 
-        <p className="text-[11px] text-center text-muted-foreground pt-2">
-          ¿Eres cliente?{" "}
-          <Link to="/catalogo" className="text-gold hover:underline">
-            Ir al catálogo
-          </Link>
-        </p>
+        <div className="pt-2 text-center space-y-3">
+          <a
+            href={posUrl}
+            className="inline-flex items-center gap-1.5 text-xs text-burgundy/80 hover:text-burgundy font-medium hover:underline"
+          >
+            <span>Ingresar directo desde la pantalla del POS</span>
+            <ExternalLink className="w-3.5 h-3.5" />
+          </a>
+
+          <p className="text-[11px] text-muted-foreground">
+            ¿Eres cliente?{" "}
+            <Link to="/catalogo" className="text-gold hover:underline">
+              Ir al catálogo
+            </Link>
+          </p>
+        </div>
+
+        <div className="pt-4 border-t border-gold/30 text-center">
+          <p className="text-[11px] text-burgundy/80 flex items-center justify-center gap-1.5 leading-relaxed">
+            <ShieldCheck className="w-4 h-4 text-gold shrink-0" />
+            <span>Sistema protegido bajo la <strong>Ley 1273 de 2009</strong> (Delitos Informáticos) y <strong>Ley 1581 de 2012</strong>. Acceso exclusivo para personal autorizado.</span>
+          </p>
+        </div>
       </form>
 
       <BackHome />
