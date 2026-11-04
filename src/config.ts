@@ -10,19 +10,19 @@ export const getBackendHost = (): string => {
 
 export const getApiUrl = (): string => {
   return import.meta.env.PROD 
-    ? "https://tecnicosuperiorneiva.com.co/prueba_getsemani/pos/api_tienda.php" 
+    ? "https://tecnicosuperiorneiva.com.co/GETSEMANI/pos/api_tienda.php" 
     : `http://${getBackendHost()}/PHP/GETSEMANI/GETSEMANI-SENA/getsemani/api_tienda.php`;
 };
 
 export const getPosUrl = (): string => {
   return import.meta.env.PROD
-    ? "https://tecnicosuperiorneiva.com.co/prueba_getsemani/pos/login/index.php"
+    ? "https://tecnicosuperiorneiva.com.co/GETSEMANI/pos/login/index.php"
     : `http://${getBackendHost()}/PHP/GETSEMANI/GETSEMANI-SENA/getsemani/login/index.php`;
 };
 
 export const getPosLoginProcessUrl = (): string => {
   return import.meta.env.PROD
-    ? "/prueba_getsemani/pos/login/procesar.php"
+    ? "/GETSEMANI/pos/login/procesar.php"
     : `http://${getBackendHost()}/PHP/GETSEMANI/GETSEMANI-SENA/getsemani/login/procesar.php`;
 };
 

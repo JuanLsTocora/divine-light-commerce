@@ -10,8 +10,8 @@ const values = [
 export function Footer() {
   return (
     <footer>
-      <section className="bg-parchment py-16">
-        <div className="mx-auto max-w-7xl px-6 grid gap-10 md:grid-cols-3 text-center">
+      <section className="bg-parchment py-10 sm:py-16">
+        <div className="mx-auto max-w-7xl px-3 sm:px-6 grid gap-10 md:grid-cols-3 text-center">
           {values.map((v) => (
             <div key={v.title} className="flex flex-col items-center">
               <div className="w-14 h-14 rounded-full bg-gold/15 flex items-center justify-center">
@@ -25,7 +25,7 @@ export function Footer() {
       </section>
 
       <div className="bg-gradient-burgundy text-ivory">
-        <div className="mx-auto max-w-7xl px-6 py-8 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+        <div className="mx-auto max-w-7xl px-3 sm:px-6 py-8 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <div>
             <div className="font-serif text-2xl text-gold">Artículos Religiosos Getsemaní</div>
           </div>
@@ -52,7 +52,7 @@ export function Footer() {
         </div>
 
         <div className="border-t border-gold/20">
-          <div className="mx-auto max-w-7xl px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="mx-auto max-w-7xl px-3 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left">
               <p className="text-[11px] text-ivory/55">
                 © {new Date().getFullYear()} Artículos Religiosos Getsemaní • Todos los derechos reservados

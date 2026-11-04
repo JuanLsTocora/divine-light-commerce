@@ -5,7 +5,7 @@ import { useProducts, formatCOP, getCategories, getMaterials, type Category } fr
 import { ProductCard } from "@/components/site/ProductCard";
 import { Ornament } from "@/components/site/Ornament";
 import { BackHome } from "@/components/site/BackHome";
-import { Loader2, Search, X, SlidersHorizontal, ArrowUpDown } from "lucide-react";
+import { Loader2, Search, X, SlidersHorizontal, ArrowUpDown, ChevronDown } from "lucide-react";
 
 const searchSchema = z.object({
   cat: z.string().optional(),
@@ -32,6 +32,7 @@ function Catalogo() {
   const [priceInitialized, setPriceInitialized] = useState(false);
   const [searchTerm, setSearchTerm] = useState<string>(queryParam || "");
   const [sortBy, setSortBy] = useState<string>(sortParam || "destacados");
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
   useEffect(() => {
     if (cat) {
@@ -107,15 +108,29 @@ function Catalogo() {
     sortBy !== "destacados";
 
   return (
-    <div className="mx-auto max-w-7xl px-6 py-16">
+    <div className="mx-auto max-w-7xl px-3 sm:px-6 py-8 sm:py-16">
       <div className="text-center mb-12">
         <p className="text-gold tracking-[0.3em] text-xs uppercase mb-3">Catálogo</p>
-        <h1 className="font-serif text-5xl text-burgundy">Nuestra Colección</h1>
+        <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl text-burgundy">Nuestra Colección</h1>
         <div className="mt-6"><Ornament /></div>
       </div>
 
-      <div className="grid lg:grid-cols-[260px_1fr] gap-10">
-        <aside className="space-y-8">
+      <div className="grid lg:grid-cols-[260px_1fr] gap-6 lg:gap-10">
+        <div>
+          {/* Botón de acordeón para móviles */}
+          <button
+            type="button"
+            onClick={() => setMobileFiltersOpen(!mobileFiltersOpen)}
+            className="lg:hidden w-full mb-4 py-2.5 px-4 rounded-xl bg-card border border-gold/40 text-burgundy font-medium text-xs sm:text-sm flex items-center justify-between shadow-card-warm cursor-pointer"
+          >
+            <span className="flex items-center gap-2">
+              <SlidersHorizontal className="w-4 h-4 text-gold" />
+              <span>Filtros y Categorías {hasActiveFilters ? "(Filtros Activos)" : ""}</span>
+            </span>
+            <ChevronDown className={`w-4 h-4 text-gold transition-transform ${mobileFiltersOpen ? "rotate-180" : ""}`} />
+          </button>
+
+          <aside className={`space-y-6 ${mobileFiltersOpen ? "block" : "hidden lg:block"}`}>
           {/* Filtro por Categoría */}
           <div className="bg-card border border-border rounded-lg p-6 shadow-card-warm">
             <h3 className="font-serif text-burgundy text-lg mb-4">Categoría</h3>
@@ -186,6 +201,7 @@ function Catalogo() {
             </button>
           )}
         </aside>
+        </div>
 
         {/* Listado de Productos con Barra de Búsqueda y Ordenamiento */}
         <section>
@@ -299,7 +315,7 @@ function Catalogo() {
                   </button>
                 </div>
               ) : (
-                <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+                <div className="grid grid-cols-2 gap-3 sm:gap-6 sm:grid-cols-2 xl:grid-cols-3">
                   {sorted.map((p) => (
                     <ProductCard key={p.id} product={p} />
                   ))}

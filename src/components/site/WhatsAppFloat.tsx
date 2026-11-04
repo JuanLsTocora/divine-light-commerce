@@ -10,7 +10,7 @@ export function WhatsAppFloat() {
   return (
     <aside
       aria-label="Contacto por WhatsApp"
-      className="fixed bottom-6 right-5 md:bottom-8 md:right-8 z-50 flex items-center gap-3 select-none group"
+      className="fixed bottom-4 right-4 sm:bottom-6 sm:right-5 md:bottom-8 md:right-8 z-50 flex items-center gap-3 select-none group"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
@@ -35,7 +35,7 @@ export function WhatsAppFloat() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chatear por WhatsApp con Getsemaní"
-        className="relative flex items-center justify-center w-14 h-14 md:w-16 md:h-16 rounded-full bg-gradient-to-tr from-[#128C7E] to-[#25D366] text-white shadow-xl hover:shadow-2xl hover:shadow-emerald-500/40 transition-all duration-300 hover:scale-110 active:scale-95 focus:outline-none focus:ring-4 focus:ring-emerald-400/40"
+        className="relative flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-full bg-gradient-to-tr from-[#128C7E] to-[#25D366] text-white shadow-xl hover:shadow-2xl hover:shadow-emerald-500/40 transition-all duration-300 hover:scale-110 active:scale-95 focus:outline-none focus:ring-4 focus:ring-emerald-400/40"
       >
         {/* Onda de pulso sutil detrás del botón */}
         <span
@@ -51,7 +51,7 @@ export function WhatsAppFloat() {
 
         {/* Icono oficial de WhatsApp en SVG de alta fidelidad */}
         <svg
-          className="w-7 h-7 md:w-8 md:h-8 fill-current drop-shadow-sm transition-transform duration-300 group-hover:rotate-6"
+          className="w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 fill-current drop-shadow-sm transition-transform duration-300 group-hover:rotate-6"
           viewBox="0 0 24 24"
           xmlns="http://www.w3.org/2000/svg"
         >

@@ -110,8 +110,8 @@ export function PromocionesMultimedia() {
   };
 
   return (
-    <section className="bg-cream/60 py-20 border-t border-gold/20">
-      <div className="mx-auto max-w-7xl px-6">
+    <section className="bg-cream/60 py-10 sm:py-20 border-t border-gold/20">
+      <div className="mx-auto max-w-7xl px-3 sm:px-6">
         <div className="text-center max-w-2xl mx-auto mb-14">
           <p className="text-gold tracking-[0.35em] text-xs uppercase mb-2">Conoce nuestra tienda</p>
           <h2 className="font-serif text-3xl md:text-4xl text-burgundy">Ofertas, Novedades y Videos del Negocio</h2>

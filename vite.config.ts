@@ -10,8 +10,9 @@ export default defineConfig({
   vite: {
     // Base path necesaria para que CSS/JS/imágenes carguen correctamente
     // desde la subcarpeta del hosting (ej: /test_getsemani/)
-    base: "/prueba_getsemani/",
+    base: "/GETSEMANI/",
   },
+  nitro: { preset: 'node-server' },
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this

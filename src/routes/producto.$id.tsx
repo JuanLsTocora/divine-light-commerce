@@ -52,17 +52,17 @@ function ProductPage() {
 
   return (
     <div>
-      <div className="mx-auto max-w-7xl px-6 py-12">
+      <div className="mx-auto max-w-7xl px-3 sm:px-6 py-6 sm:py-12">
         <nav className="text-xs text-muted-foreground mb-8 tracking-wide">
           <Link to="/" className="hover:text-gold">Inicio</Link> /{" "}
           <Link to="/catalogo" className="hover:text-gold">Catálogo</Link> /{" "}
           <span className="text-burgundy">{product.name}</span>
         </nav>
 
-        <div className="grid lg:grid-cols-2 gap-12">
+        <div className="grid lg:grid-cols-2 gap-6 lg:gap-12">
           {/* Sección de Imágenes y Galería */}
           <div className="space-y-4">
-            <div className="aspect-square rounded-lg overflow-hidden bg-[var(--cream)] shadow-warm border border-border flex items-center justify-center p-6">
+            <div className="aspect-square rounded-lg overflow-hidden bg-[var(--cream)] shadow-warm border border-border flex items-center justify-center p-3 sm:p-6">
               <img
                 src={activeImage || product.image}
                 alt={product.name}
@@ -95,8 +95,8 @@ function ProductPage() {
           {/* Información del Producto */}
           <div>
             <p className="text-gold tracking-[0.3em] text-xs uppercase mb-3">{product.categoryName || "Catálogo General"}</p>
-            <h1 className="font-serif text-4xl md:text-5xl text-burgundy leading-tight">{product.name}</h1>
-            <div className="mt-6 font-serif text-3xl text-burgundy">{formatCOP(product.price)}</div>
+            <h1 className="font-serif text-2xl sm:text-4xl md:text-5xl text-burgundy leading-tight">{product.name}</h1>
+            <div className="mt-4 sm:mt-6 font-serif text-2xl sm:text-3xl text-burgundy font-bold">{formatCOP(product.price)}</div>
             <p className="mt-6 text-muted-foreground leading-relaxed">{product.description}</p>
 
             {/* Ficha técnica limpia (sin Origen) */}
@@ -111,7 +111,7 @@ function ProductPage() {
               </div>
             </dl>
 
-            <div className="mt-10 flex items-center gap-4">
+            <div className="mt-6 sm:mt-10 flex items-center gap-3 sm:gap-4">
               <div className="flex items-center border border-border rounded-full bg-card overflow-hidden">
                 <button onClick={() => setQty((q) => Math.max(1, q - 1))} className="w-12 h-12 hover:bg-secondary text-burgundy"><Minus className="w-4 h-4 mx-auto" /></button>
                 <span className="w-10 text-center text-burgundy font-medium">{qty}</span>

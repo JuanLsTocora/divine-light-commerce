@@ -1,5 +1,5 @@
 import { useStoreConfig } from "@/lib/storeConfig";
-import { getBackendHost } from "@/config";
+import { API_URL } from "@/config";
 import { Ornament } from "./Ornament";
 import { RevealOnScroll } from "./RevealOnScroll";
 import { Heart, Compass, Sparkles, MapPin, ShieldCheck, Flame, Church } from "lucide-react";
@@ -13,19 +13,23 @@ export function SobreNosotros() {
   const mision = config?.sobre_nosotros_mision || "Llevar la luz de la fe y la espiritualidad a cada hogar a través de novenas, libros, imágenes y artículos religiosos cuidadosamente seleccionados.";
   const vision = config?.sobre_nosotros_vision || "Ser el referente de confianza y cercanía espiritual en el Huila, distinguiéndonos por la calidez y el respeto a las tradiciones sagradas.";
 
-  const imagenNegocio = config?.sobre_nosotros_imagen
-    ? (config.sobre_nosotros_imagen.startsWith("http")
-        ? config.sobre_nosotros_imagen
-        : `http://${getBackendHost()}/PHP/GETSEMANI/GETSEMANI-SENA/getsemani/${config.sobre_nosotros_imagen}`)
-    : defaultStoreImg;
+  const getPublicImgUrl = (imgPath?: string | null) => {
+    if (!imgPath) return defaultStoreImg;
+    if (imgPath.startsWith("http://") || imgPath.startsWith("https://")) return imgPath;
+    const cleanPath = imgPath.replace(/^\/+/, "");
+    const baseApi = API_URL.replace(/api_tienda\.php.*$/, "");
+    return `${baseApi}${cleanPath}`;
+  };
+
+  const imagenNegocio = getPublicImgUrl(config?.sobre_nosotros_imagen);
 
   return (
-    <section id="sobre-nosotros" className="py-24 bg-gradient-to-b from-[#fbf8f2] via-[#f7f2e9] to-[#f2ece0] border-t border-gold/30 relative overflow-hidden">
+    <section id="sobre-nosotros" className="py-12 sm:py-20 bg-gradient-to-b from-[#fbf8f2] via-[#f7f2e9] to-[#f2ece0] border-t border-gold/30 relative overflow-hidden">
       {/* Sutil resplandor sagrado de fondo */}
       <div className="absolute top-10 left-1/4 w-96 h-96 bg-gold/10 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-10 right-1/4 w-96 h-96 bg-burgundy/5 rounded-full blur-3xl pointer-events-none" />
 
-      <div className="mx-auto max-w-7xl px-6 relative z-10">
+      <div className="mx-auto max-w-7xl px-3 sm:px-6 relative z-10">
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           
           {/* COLUMNA IZQUIERDA: Cuadro grande para la foto del negocio */}
@@ -36,6 +40,7 @@ export function SobreNosotros() {
                   <img
                     src={imagenNegocio}
                     alt="Sede de Artículos Religiosos Getsemaní"
+                    onError={(e) => { e.currentTarget.src = defaultStoreImg; }}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
 
@@ -129,8 +134,8 @@ export function SobreNosotros() {
                     <MapPin className="w-4 h-4" />
                   </div>
                   <div>
-                    <h5 className="font-serif text-xs font-bold text-burgundy">Sede en Neiva</h5>
-                    <p className="text-[11px] text-muted-foreground leading-tight">Álamos Norte con entrega local</p>
+                    <h5 className="font-serif text-xs font-bold text-burgundy">Atención Local</h5>
+                    <p className="text-[11px] text-muted-foreground leading-tight">Envíos directos en Neiva</p>
                   </div>
                 </div>
 
@@ -139,8 +144,8 @@ export function SobreNosotros() {
                     <ShieldCheck className="w-4 h-4" />
                   </div>
                   <div>
-                    <h5 className="font-serif text-xs font-bold text-burgundy">Acompañando tu Fe</h5>
-                    <p className="text-[11px] text-muted-foreground leading-tight">Atención cálida y fraterna</p>
+                    <h5 className="font-serif text-xs font-bold text-burgundy">Tradición y Respeto</h5>
+                    <p className="text-[11px] text-muted-foreground leading-tight">Cuidado en cada entrega</p>
                   </div>
                 </div>
               </div>

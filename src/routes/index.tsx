@@ -94,7 +94,7 @@ function Home() {
         CARRUSEL PANORÁMICO LIMPIO (Sin cápsula ni cinta inferior)
        ======================================================== */}
     <section 
-      className="relative w-full h-[360px] sm:h-[440px] md:h-[480px] lg:h-[520px] xl:h-[560px] overflow-hidden bg-black select-none group"
+      className="relative w-full h-[220px] xs:h-[270px] sm:h-[380px] md:h-[460px] lg:h-[540px] overflow-hidden bg-black select-none group"
     >
       {/* Fondo con transición suave de imágenes panorámicas */}
       <div className="absolute inset-0">
@@ -120,23 +120,23 @@ function Home() {
 
       {/* Contenido de texto superior/centro (solo si el banner tiene título o descripción en BD) */}
       {hasText && (
-        <div className="relative z-10 mx-auto w-full max-w-7xl h-full px-6 flex items-center">
-          <div className="max-w-xl bg-black/35 backdrop-blur-sm p-6 md:p-8 rounded-2xl border border-white/15 shadow-2xl transition-all duration-500">
+        <div className="relative z-10 mx-auto w-full max-w-7xl h-full px-3 sm:px-6 flex items-center">
+          <div className="max-w-xl bg-black/45 backdrop-blur-sm p-4 sm:p-6 md:p-8 rounded-xl sm:rounded-2xl border border-white/15 shadow-2xl transition-all duration-500">
             {currentSlide.title && (
-              <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl leading-tight text-ivory drop-shadow-md">
+              <h1 className="font-serif text-lg sm:text-3xl md:text-5xl leading-tight text-ivory drop-shadow-md">
                 {currentSlide.title}
               </h1>
             )}
             {currentSlide.description && (
-              <p className="mt-3 max-w-md text-ivory/90 text-sm md:text-base leading-relaxed drop-shadow">
+              <p className="mt-2 sm:mt-3 max-w-md text-ivory/90 text-xs sm:text-sm md:text-base leading-relaxed drop-shadow line-clamp-2 sm:line-clamp-none">
                 {currentSlide.description}
               </p>
             )}
             {currentSlide.show_button !== false && (
-              <div className="mt-6">
+              <div className="mt-3 sm:mt-6">
                 <Link
                   to="/catalogo"
-                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-gradient-gold text-burgundy font-semibold text-sm shadow-warm hover:scale-105 transition-transform"
+                  className="inline-flex items-center gap-1.5 sm:gap-2 px-4 py-2 sm:px-6 sm:py-2.5 rounded-full bg-gradient-gold text-burgundy font-semibold text-xs sm:text-sm shadow-warm hover:scale-105 transition-transform"
                 >
                   <span>Explorar Catálogo</span>
                   <ArrowRight className="w-4 h-4" />
@@ -153,16 +153,16 @@ function Home() {
           <button
             onClick={() => go(-1)}
             aria-label="Anterior"
-            className="flex absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-gold/40 text-ivory hover:bg-gold hover:text-burgundy transition items-center justify-center backdrop-blur-md bg-black/30 opacity-70 group-hover:opacity-100 hover:scale-110 shadow-lg cursor-pointer"
+            className="flex absolute left-2 sm:left-5 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-11 sm:h-11 rounded-full border border-gold/40 text-ivory hover:bg-gold hover:text-burgundy transition items-center justify-center backdrop-blur-md bg-black/40 opacity-70 group-hover:opacity-100 hover:scale-110 shadow-lg cursor-pointer"
           >
-            <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
+            <ChevronLeft className="w-4 h-4 sm:w-6 sm:h-6" />
           </button>
           <button
             onClick={() => go(1)}
             aria-label="Siguiente"
-            className="flex absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-gold/40 text-ivory hover:bg-gold hover:text-burgundy transition items-center justify-center backdrop-blur-md bg-black/30 opacity-70 group-hover:opacity-100 hover:scale-110 shadow-lg cursor-pointer"
+            className="flex absolute right-2 sm:right-5 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-11 sm:h-11 rounded-full border border-gold/40 text-ivory hover:bg-gold hover:text-burgundy transition items-center justify-center backdrop-blur-md bg-black/40 opacity-70 group-hover:opacity-100 hover:scale-110 shadow-lg cursor-pointer"
           >
-            <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
+            <ChevronRight className="w-4 h-4 sm:w-6 sm:h-6" />
           </button>
         </>
       )}
@@ -171,13 +171,13 @@ function Home() {
     {/* ========================================================
         SECCIÓN: LO MÁS VENDIDO
        ======================================================== */}
-    <section className="bg-parchment py-16">
-      <div className="mx-auto max-w-7xl px-6">
+    <section className="bg-parchment py-8 sm:py-16">
+      <div className="mx-auto max-w-7xl px-3 sm:px-6">
         <RevealOnScroll direction="up">
         <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
           <div>
             <p className="text-[10px] tracking-[0.35em] uppercase text-gold mb-2">Los favoritos de devoción</p>
-            <h2 className="font-serif text-3xl md:text-4xl text-burgundy">Lo más vendido</h2>
+            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl text-burgundy">Lo más vendido</h2>
           </div>
           <Link to="/catalogo" className="text-sm text-burgundy/80 hover:text-gold transition-colors border-b border-gold/40 pb-1">
             Ver todo el catálogo
@@ -189,7 +189,7 @@ function Home() {
             <Loader2 className="w-8 h-8 animate-spin text-gold mb-4" />
           </div>
         ) : (
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 sm:gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {bestSellers.map((p) => (
               <ProductCard key={p.id} product={p} />
             ))}
@@ -202,13 +202,13 @@ function Home() {
     {/* ========================================================
         SECCIÓN: ÚLTIMOS PRODUCTOS LLEGADOS
        ======================================================== */}
-    <section className="bg-cream py-16">
-      <div className="mx-auto max-w-7xl px-6">
+    <section className="bg-cream py-8 sm:py-16">
+      <div className="mx-auto max-w-7xl px-3 sm:px-6">
         <RevealOnScroll direction="up">
         <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
           <div>
             <p className="text-[10px] tracking-[0.35em] uppercase text-gold mb-2">Recién llegados a tienda</p>
-            <h2 className="font-serif text-3xl md:text-4xl text-burgundy">Últimos productos llegados</h2>
+            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl text-burgundy">Últimos productos llegados</h2>
           </div>
           <Link to="/catalogo" className="text-sm text-burgundy/80 hover:text-gold transition-colors border-b border-gold/40 pb-1">
             Ver todo el catálogo
@@ -220,7 +220,7 @@ function Home() {
             <Loader2 className="w-8 h-8 animate-spin text-gold mb-4" />
           </div>
         ) : (
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 sm:gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {latest.map((p) => (
               <ProductCard key={p.id} product={p} />
             ))}

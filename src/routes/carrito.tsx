@@ -132,32 +132,35 @@ function Cart() {
   }
 
   return (
-    <div className="mx-auto max-w-6xl px-6 py-16">
+    <div className="mx-auto max-w-6xl px-3 sm:px-6 py-8 sm:py-16">
       <div className="text-center mb-10">
-        <h1 className="font-serif text-5xl text-burgundy">Tu Pedido</h1>
+        <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl text-burgundy">Tu Pedido</h1>
         <div className="mt-4"><Ornament /></div>
       </div>
 
       <div className="grid lg:grid-cols-[1fr_380px] gap-10">
         <div className="space-y-4">
           {detailed.map(({ product, qty }) => (
-            <div key={product.id} className="bg-card border border-border rounded-lg p-4 flex gap-4 shadow-card-warm">
-              <img src={product.image || defaultProductImg} onError={(e) => { e.currentTarget.src = defaultProductImg; }} alt={product.name} className="w-24 h-24 rounded-md object-contain p-1 bg-[var(--cream)] border border-border/50" />
-              <div className="flex-1">
-                <p className="text-[10px] tracking-[0.2em] uppercase text-gold">{product.material}</p>
-                <h3 className="font-serif text-burgundy">{product.name}</h3>
-                <div className="mt-3 flex items-center gap-3">
-                  <div className="flex items-center border border-border rounded-full">
-                    <button onClick={() => setQty(product.id, qty - 1)} className="w-8 h-8 text-burgundy"><Minus className="w-3 h-3 mx-auto" /></button>
-                    <span className="w-8 text-center text-sm text-burgundy">{qty}</span>
-                    <button onClick={() => setQty(product.id, qty + 1)} className="w-8 h-8 text-burgundy"><Plus className="w-3 h-3 mx-auto" /></button>
-                  </div>
-                  <button onClick={() => remove(product.id)} aria-label="Eliminar" className="text-burgundy/60 hover:text-destructive">
-                    <Trash2 className="w-4 h-4" />
-                  </button>
+            <div key={product.id} className="bg-card border border-border rounded-xl p-3 sm:p-4 flex flex-col sm:flex-row gap-3 sm:gap-4 shadow-card-warm items-stretch sm:items-center justify-between">
+              <div className="flex gap-3 sm:gap-4 items-center flex-1 min-w-0">
+                <img src={product.image || defaultProductImg} onError={(e) => { e.currentTarget.src = defaultProductImg; }} alt={product.name} className="w-16 h-16 sm:w-20 sm:h-20 rounded-lg object-contain p-1 bg-[var(--cream)] border border-border/50 shrink-0" />
+                <div className="flex-1 min-w-0">
+                  <p className="text-[9px] sm:text-[10px] tracking-[0.2em] uppercase text-gold font-medium truncate">{product.material}</p>
+                  <h3 className="font-serif text-xs sm:text-base text-burgundy font-medium leading-snug line-clamp-2">{product.name}</h3>
+                  <div className="sm:hidden font-serif text-xs sm:text-sm font-bold text-burgundy mt-1">{formatCOP(product.price * qty)}</div>
                 </div>
               </div>
-              <div className="font-serif text-lg text-burgundy">{formatCOP(product.price * qty)}</div>
+              <div className="flex items-center justify-between sm:justify-end gap-3 sm:gap-6 pt-2 sm:pt-0 border-t sm:border-t-0 border-gold/15">
+                <div className="flex items-center border border-border rounded-full bg-card">
+                  <button onClick={() => setQty(product.id, qty - 1)} className="w-7 h-7 sm:w-8 sm:h-8 text-burgundy flex items-center justify-center cursor-pointer"><Minus className="w-3 h-3 mx-auto" /></button>
+                  <span className="w-7 sm:w-8 text-center text-xs sm:text-sm text-burgundy font-medium">{qty}</span>
+                  <button onClick={() => setQty(product.id, qty + 1)} className="w-7 h-7 sm:w-8 sm:h-8 text-burgundy flex items-center justify-center cursor-pointer"><Plus className="w-3 h-3 mx-auto" /></button>
+                </div>
+                <button onClick={() => remove(product.id)} aria-label="Eliminar" className="text-burgundy/60 hover:text-destructive p-1 cursor-pointer">
+                  <Trash2 className="w-4 h-4" />
+                </button>
+                <div className="hidden sm:block font-serif text-base sm:text-lg text-burgundy font-bold text-right min-w-[90px]">{formatCOP(product.price * qty)}</div>
+              </div>
             </div>
           ))}
           <button onClick={clear} className="text-xs text-muted-foreground hover:text-destructive">Vaciar carrito</button>

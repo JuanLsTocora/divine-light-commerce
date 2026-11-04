@@ -69,7 +69,7 @@ export function PreguntasFrecuentes() {
       <div className="mx-auto max-w-4xl px-6 relative z-10">
         <div className="text-center mb-14">
           <p className="text-gold tracking-[0.35em] text-xs uppercase mb-2">Preguntas Frecuentes</p>
-          <h2 className="font-serif text-3xl md:text-4xl text-burgundy">Dudas Comunes de Nuestros Devotos</h2>
+          <h2 className="font-serif text-3xl md:text-4xl text-burgundy">Dudas Comunes</h2>
           <p className="mt-3 text-sm text-burgundy/75 max-w-xl mx-auto leading-relaxed">
             Todo lo que necesitas saber sobre entregas en Neiva, formas de pago y cuidado de tus artículos religiosos.
           </p>
@@ -94,9 +94,8 @@ export function PreguntasFrecuentes() {
                 >
                   <div className="flex items-center gap-3.5">
                     <div
-                      className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 transition-colors ${
-                        isOpen ? "bg-gradient-gold text-burgundy shadow-xs" : "bg-cream text-gold group-hover:bg-gold/20"
-                      }`}
+                      className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 transition-colors ${isOpen ? "bg-gradient-gold text-burgundy shadow-xs" : "bg-cream text-gold group-hover:bg-gold/20"
+                        }`}
                     >
                       <HelpCircle className="w-5 h-5" />
                     </div>
@@ -105,9 +104,8 @@ export function PreguntasFrecuentes() {
                     </span>
                   </div>
                   <ChevronDown
-                    className={`w-5 h-5 text-gold shrink-0 transition-transform duration-300 ${
-                      isOpen ? "rotate-180" : ""
-                    }`}
+                    className={`w-5 h-5 text-gold shrink-0 transition-transform duration-300 ${isOpen ? "rotate-180" : ""
+                      }`}
                   />
                 </button>
 

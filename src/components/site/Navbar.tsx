@@ -200,14 +200,14 @@ export function Navbar() {
     <header className="sticky top-0 z-40 w-full shadow-md">
       {/* 1. FILA SUPERIOR: LOGO, BUSCADOR INTEGRADO Y CARRITO */}
       <div className="bg-gradient-to-r from-[#4a0e17] via-[#56101c] to-[#4a0e17] border-b border-gold/30 relative z-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 h-20 flex items-center justify-between gap-3 md:gap-6">
+        <div className="mx-auto max-w-7xl px-2.5 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-1.5 sm:gap-4 md:gap-6">
           
           {/* Botón hamburguesa (móvil) */}
           <button
             onClick={() => setOpen((o) => !o)}
             aria-label="Abrir menú"
             aria-expanded={open}
-            className="lg:hidden w-10 h-10 rounded-full border border-gold/40 text-ivory flex items-center justify-center hover:bg-gold hover:text-burgundy transition shadow-2xs cursor-pointer shrink-0"
+            className="lg:hidden w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-gold/40 text-ivory flex items-center justify-center hover:bg-gold hover:text-burgundy transition shadow-2xs cursor-pointer shrink-0"
           >
             {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -216,15 +216,20 @@ export function Navbar() {
           <Link 
             to="/" 
             onClick={handleInicioClick}
-            className="flex items-center gap-2.5 sm:gap-3 group shrink-0 cursor-pointer"
+            className="flex items-center gap-2 sm:gap-3 group min-w-0 shrink cursor-pointer"
           >
-            <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-gradient-gold flex items-center justify-center shadow-warm group-hover:scale-105 transition-transform border border-gold/40">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" className="text-burgundy">
+            <div className="w-8 h-8 sm:w-11 sm:h-11 rounded-full bg-gradient-gold flex items-center justify-center shadow-warm group-hover:scale-105 transition-transform border border-gold/40 shrink-0">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" className="text-burgundy sm:w-[22px] sm:h-[22px]">
                 <path d="M12 2 V22 M5 9 H19" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
               </svg>
             </div>
-            <div className="font-serif text-lg sm:text-xl text-ivory font-medium tracking-tight group-hover:text-gold transition-colors">
-              Artículos Religiosos Getsemaní
+            <div className="flex flex-col min-w-0">
+              <span className="font-serif text-sm sm:text-xl text-ivory font-semibold sm:font-medium tracking-tight group-hover:text-gold transition-colors truncate">
+                <span className="hidden md:inline">Artículos Religiosos </span>Getsemaní
+              </span>
+              <span className="text-[9px] text-gold/80 uppercase tracking-widest leading-none md:hidden truncate">
+                Artículos Religiosos
+              </span>
             </div>
           </Link>
 
@@ -369,11 +374,11 @@ export function Navbar() {
           </div>
 
           {/* ACCIÓN A LA DERECHA: CARRITO DE COMPRAS */}
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
             {/* Botón de búsqueda en móvil */}
             <button
               onClick={() => setOpen(true)}
-              className="md:hidden w-10 h-10 rounded-full border border-gold/40 text-ivory flex items-center justify-center hover:bg-gold hover:text-burgundy transition shadow-2xs cursor-pointer"
+              className="md:hidden w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-gold/40 text-ivory flex items-center justify-center hover:bg-gold hover:text-burgundy transition shadow-2xs cursor-pointer"
               aria-label="Buscar productos"
             >
               <Search className="w-4 h-4" />
@@ -382,14 +387,14 @@ export function Navbar() {
             {/* Carrito de Compras */}
             <Link
               to="/carrito"
-              className={`relative flex items-center gap-2 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full bg-gradient-gold text-burgundy font-semibold text-xs sm:text-sm shadow-warm hover:scale-105 transition-all border border-gold/50 ${
+              className={`relative flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-1.5 sm:py-2.5 rounded-full bg-gradient-gold text-burgundy font-semibold text-xs sm:text-sm shadow-warm hover:scale-105 transition-all border border-gold/50 ${
                 isBouncing ? "scale-110" : ""
               }`}
             >
               <ShoppingCart className="w-4 h-4 sm:w-4.5 sm:h-4.5" />
               <span className="hidden sm:inline font-medium">Carrito</span>
               {count > 0 && (
-                <span className="w-5 h-5 rounded-full bg-burgundy text-ivory text-[11px] font-bold flex items-center justify-center shadow-xs">
+                <span className="w-4.5 h-4.5 sm:w-5 sm:h-5 rounded-full bg-burgundy text-ivory text-[10px] sm:text-[11px] font-bold flex items-center justify-center shadow-xs">
                   {count}
                 </span>
               )}
